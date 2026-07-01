@@ -1,0 +1,1521 @@
+{
+  "meta": {
+    "output_dir": "output_sweep",
+    "config": "ground_truth_config.json",
+    "membership_source": "tp/index.csv - excluded{2,3,4,7,8} + libzip; extension{curl-2026, libzip}",
+    "membership_self_check": "ok",
+    "n_members": 30,
+    "n_full": 28,
+    "n_heldout": 2,
+    "line_tolerance": 50,
+    "fp_dedup_keys": [
+      "instance:(cb,fn,root_object,freed_line,used_line)",
+      "rollup:(cb,root_object,freed_line,used_line)"
+    ],
+    "fp_operating_point_confidence": 70,
+    "numbering_per_libdir": {
+      "binutils_2.27": "NEW",
+      "binutils_2.31.1": "NEW",
+      "bzip2_1.0.6": "NEW",
+      "cups_2.4.5": "NEW",
+      "curl": "NEW",
+      "curl_8.18.0": "NEW",
+      "gnu_patch_2.7.6": "NEW",
+      "graphicsmagick": "NEW",
+      "jpegoptim_1.4.5": "NEW",
+      "libgd": "NEW",
+      "libming_0.4.8": "NEW",
+      "libpng": "NEW",
+      "libzip": "NEW",
+      "lrzip_0.631": "NEW",
+      "lrzip_0.641": "NEW",
+      "nasm_2.14rc0": "NEW",
+      "recutils_1.8": "NEW",
+      "shapelib_1.5.0": "NEW"
+    },
+    "full_sweep_libdirs": [
+      "binutils_2.27",
+      "binutils_2.31.1",
+      "bzip2_1.0.6",
+      "cups_2.4.5",
+      "curl",
+      "curl_8.18.0",
+      "gnu_patch_2.7.6",
+      "graphicsmagick",
+      "jpegoptim_1.4.5",
+      "libgd",
+      "libming_0.4.8",
+      "libpng",
+      "libzip",
+      "lrzip_0.631",
+      "lrzip_0.641",
+      "nasm_2.14rc0",
+      "recutils_1.8",
+      "shapelib_1.5.0"
+    ]
+  },
+  "numbers": [
+    {
+      "id": "recall_combined@0",
+      "label": "Detection recall over 30-CVE benchmark (conf>=0)",
+      "value": "29/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 0,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 29,
+      "denominator": 30,
+      "pct": 96.7,
+      "analyzable": 30
+    },
+    {
+      "id": "recall_full@0",
+      "label": "Recall over 28 full-codebase CVEs (conf>=0)",
+      "value": "28/28",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 0,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 28,
+      "denominator": 28
+    },
+    {
+      "id": "recall_heldout@0",
+      "label": "Recall over 2 held-out recency CVEs (conf>=0)",
+      "value": "1/2",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 0,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 1,
+      "denominator": 2,
+      "detail": {
+        "curl:CVE-2026-3805": "CORRECT",
+        "libzip:CVE-2017-12858": "WRONG-LINE"
+      }
+    },
+    {
+      "id": "recall_combined@50",
+      "label": "Detection recall over 30-CVE benchmark (conf>=50)",
+      "value": "29/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 50,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 29,
+      "denominator": 30,
+      "pct": 96.7,
+      "analyzable": 30
+    },
+    {
+      "id": "recall_full@50",
+      "label": "Recall over 28 full-codebase CVEs (conf>=50)",
+      "value": "28/28",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 50,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 28,
+      "denominator": 28
+    },
+    {
+      "id": "recall_heldout@50",
+      "label": "Recall over 2 held-out recency CVEs (conf>=50)",
+      "value": "1/2",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 50,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 1,
+      "denominator": 2,
+      "detail": {
+        "curl:CVE-2026-3805": "CORRECT",
+        "libzip:CVE-2017-12858": "WRONG-LINE"
+      }
+    },
+    {
+      "id": "recall_combined@70",
+      "label": "Detection recall over 30-CVE benchmark (conf>=70)",
+      "value": "29/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 70,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 29,
+      "denominator": 30,
+      "pct": 96.7,
+      "analyzable": 30
+    },
+    {
+      "id": "recall_full@70",
+      "label": "Recall over 28 full-codebase CVEs (conf>=70)",
+      "value": "28/28",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 70,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 28,
+      "denominator": 28
+    },
+    {
+      "id": "recall_heldout@70",
+      "label": "Recall over 2 held-out recency CVEs (conf>=70)",
+      "value": "1/2",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "check_benchmark_results.classify/matches_gt/rollup_cves",
+        "membership": "benchmark30.MEMBER_KEYS",
+        "stage": "S7",
+        "threshold": 70,
+        "line_tolerance": 50,
+        "inputs": "output_sweep/<libdir>_all/experiment_<S7>/<fn>/final_verification_1.txt"
+      },
+      "numerator": 1,
+      "denominator": 2,
+      "detail": {
+        "curl:CVE-2026-3805": "CORRECT",
+        "libzip:CVE-2017-12858": "WRONG-LINE"
+      }
+    },
+    {
+      "id": "ablation_S1_TP",
+      "label": "Baseline TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "7/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S1",
+        "datastage": "comprehensive",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 7,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S1_FP@70",
+      "label": "Baseline FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 210,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S1",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "ablation_S2_TP",
+      "label": "Free Summary TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "7/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S2",
+        "datastage": "comprehensive",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 7,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S2_FP@70",
+      "label": "Free Summary FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 91,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S2",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "ablation_S3_TP",
+      "label": "Path Constraints TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "7/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S3",
+        "datastage": "comprehensive",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 7,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S3_FP@70",
+      "label": "Path Constraints FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 98,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S3",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "ablation_S4_TP",
+      "label": "Use-Site TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "6/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S4",
+        "datastage": "comprehensive",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 6,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S4_FP@70",
+      "label": "Use-Site FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 249,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S4",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "ablation_S5_TP",
+      "label": "Cross-Frame TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "8/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S5",
+        "datastage": "comprehensive",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 8,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S5_FP@70",
+      "label": "Cross-Frame FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 270,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S5",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "ablation_S6_TP",
+      "label": "Feasibility/Comprehensive TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "11/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S6",
+        "datastage": "comprehensive",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 11,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S6_FP@70",
+      "label": "Feasibility/Comprehensive FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 298,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S6",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "ablation_S7_TP",
+      "label": "Secondary Validation TP (CORRECT/30 full-sweep CVEs, conf>=0)",
+      "value": "29/30",
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "score_recall",
+        "stage": "S7",
+        "datastage": "verification",
+        "denominator_note": "member CVEs in full-sweep libdirs only (apples-to-apples)",
+        "available_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      },
+      "numerator": 29,
+      "denominator": 30
+    },
+    {
+      "id": "ablation_S7_FP@70",
+      "label": "Secondary Validation FP instance-deduped (conf>=70, full-sweep libdirs)",
+      "value": 2121,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "scorer": "enumerate_findings+fp_counts",
+        "stage": "S7",
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "fp_total_instance@0",
+      "label": "Total FP (instance-deduped, conf>=0, 18 full-sweep libdirs)",
+      "value": 2775,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "fp_total_rollup@0",
+      "label": "Total FP (object-rollup-deduped, conf>=0, full-sweep)",
+      "value": 2763,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "dedup_key": "(codebase,root_object,freed_line,used_line)"
+      }
+    },
+    {
+      "id": "fp_total_instance@50",
+      "label": "Total FP (instance-deduped, conf>=50, 18 full-sweep libdirs)",
+      "value": 2692,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "fp_total_rollup@50",
+      "label": "Total FP (object-rollup-deduped, conf>=50, full-sweep)",
+      "value": 2681,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "dedup_key": "(codebase,root_object,freed_line,used_line)"
+      }
+    },
+    {
+      "id": "fp_total_instance@70",
+      "label": "Total FP (instance-deduped, conf>=70, 18 full-sweep libdirs)",
+      "value": 2121,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "dedup_key": "(codebase,function,root_object,freed_line,used_line)",
+        "full_sweep_libdirs": [
+          "binutils_2.27",
+          "binutils_2.31.1",
+          "bzip2_1.0.6",
+          "cups_2.4.5",
+          "curl",
+          "curl_8.18.0",
+          "gnu_patch_2.7.6",
+          "graphicsmagick",
+          "jpegoptim_1.4.5",
+          "libgd",
+          "libming_0.4.8",
+          "libpng",
+          "libzip",
+          "lrzip_0.631",
+          "lrzip_0.641",
+          "nasm_2.14rc0",
+          "recutils_1.8",
+          "shapelib_1.5.0"
+        ]
+      }
+    },
+    {
+      "id": "fp_total_rollup@70",
+      "label": "Total FP (object-rollup-deduped, conf>=70, full-sweep)",
+      "value": 2115,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "dedup_key": "(codebase,root_object,freed_line,used_line)"
+      }
+    },
+    {
+      "id": "fp_kloc.binutils_2.27@70",
+      "label": "binutils_2.27 FP/KLOC (conf>=70)",
+      "value": 5.818,
+      "status": "final",
+      "provenance": {
+        "fp": 59,
+        "loc": 10141,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.binutils_2.27@70",
+      "label": "binutils_2.27 FP/function (conf>=70)",
+      "value": 0.2995,
+      "status": "final",
+      "provenance": {
+        "fp": 59,
+        "nfunc": 197
+      }
+    },
+    {
+      "id": "fp_kloc.binutils_2.31.1@70",
+      "label": "binutils_2.31.1 FP/KLOC (conf>=70)",
+      "value": 1.304,
+      "status": "final",
+      "provenance": {
+        "fp": 37,
+        "loc": 28383,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.binutils_2.31.1@70",
+      "label": "binutils_2.31.1 FP/function (conf>=70)",
+      "value": 0.1039,
+      "status": "final",
+      "provenance": {
+        "fp": 37,
+        "nfunc": 356
+      }
+    },
+    {
+      "id": "fp_kloc.bzip2_1.0.6@70",
+      "label": "bzip2_1.0.6 FP/KLOC (conf>=70)",
+      "value": 3.006,
+      "status": "final",
+      "provenance": {
+        "fp": 16,
+        "loc": 5322,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.bzip2_1.0.6@70",
+      "label": "bzip2_1.0.6 FP/function (conf>=70)",
+      "value": 0.0988,
+      "status": "final",
+      "provenance": {
+        "fp": 16,
+        "nfunc": 162
+      }
+    },
+    {
+      "id": "fp_kloc.cups_2.4.5@70",
+      "label": "cups_2.4.5 FP/KLOC (conf>=70)",
+      "value": 2.107,
+      "status": "final",
+      "provenance": {
+        "fp": 179,
+        "loc": 84950,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.cups_2.4.5@70",
+      "label": "cups_2.4.5 FP/function (conf>=70)",
+      "value": 0.1438,
+      "status": "final",
+      "provenance": {
+        "fp": 179,
+        "nfunc": 1245
+      }
+    },
+    {
+      "id": "fp_kloc.curl@70",
+      "label": "curl FP/KLOC (conf>=70)",
+      "value": 2.849,
+      "status": "final",
+      "provenance": {
+        "fp": 103,
+        "loc": 36152,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.curl@70",
+      "label": "curl FP/function (conf>=70)",
+      "value": 0.2012,
+      "status": "final",
+      "provenance": {
+        "fp": 103,
+        "nfunc": 512
+      }
+    },
+    {
+      "id": "fp_kloc.curl_8.18.0@70",
+      "label": "curl_8.18.0 FP/KLOC (conf>=70)",
+      "value": 5.81,
+      "status": "final",
+      "provenance": {
+        "fp": 509,
+        "loc": 87610,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.curl_8.18.0@70",
+      "label": "curl_8.18.0 FP/function (conf>=70)",
+      "value": 0.1805,
+      "status": "final",
+      "provenance": {
+        "fp": 509,
+        "nfunc": 2820
+      }
+    },
+    {
+      "id": "fp_kloc.gnu_patch_2.7.6@70",
+      "label": "gnu_patch_2.7.6 FP/KLOC (conf>=70)",
+      "value": 3.628,
+      "status": "final",
+      "provenance": {
+        "fp": 76,
+        "loc": 20950,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.gnu_patch_2.7.6@70",
+      "label": "gnu_patch_2.7.6 FP/function (conf>=70)",
+      "value": 0.1152,
+      "status": "final",
+      "provenance": {
+        "fp": 76,
+        "nfunc": 660
+      }
+    },
+    {
+      "id": "fp_kloc.graphicsmagick@70",
+      "label": "graphicsmagick FP/KLOC (conf>=70)",
+      "value": 1.981,
+      "status": "final",
+      "provenance": {
+        "fp": 214,
+        "loc": 108001,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.graphicsmagick@70",
+      "label": "graphicsmagick FP/function (conf>=70)",
+      "value": 0.1064,
+      "status": "final",
+      "provenance": {
+        "fp": 214,
+        "nfunc": 2011
+      }
+    },
+    {
+      "id": "fp_kloc.jpegoptim_1.4.5@70",
+      "label": "jpegoptim_1.4.5 FP/KLOC (conf>=70)",
+      "value": 3.046,
+      "status": "final",
+      "provenance": {
+        "fp": 3,
+        "loc": 985,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.jpegoptim_1.4.5@70",
+      "label": "jpegoptim_1.4.5 FP/function (conf>=70)",
+      "value": 0.0337,
+      "status": "final",
+      "provenance": {
+        "fp": 3,
+        "nfunc": 89
+      }
+    },
+    {
+      "id": "fp_kloc.libgd@70",
+      "label": "libgd FP/KLOC (conf>=70)",
+      "value": 4.545,
+      "status": "final",
+      "provenance": {
+        "fp": 74,
+        "loc": 16281,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.libgd@70",
+      "label": "libgd FP/function (conf>=70)",
+      "value": 0.1113,
+      "status": "final",
+      "provenance": {
+        "fp": 74,
+        "nfunc": 665
+      }
+    },
+    {
+      "id": "fp_kloc.libming_0.4.8@70",
+      "label": "libming_0.4.8 FP/KLOC (conf>=70)",
+      "value": 7.175,
+      "status": "final",
+      "provenance": {
+        "fp": 275,
+        "loc": 38327,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.libming_0.4.8@70",
+      "label": "libming_0.4.8 FP/function (conf>=70)",
+      "value": 0.0919,
+      "status": "final",
+      "provenance": {
+        "fp": 275,
+        "nfunc": 2991
+      }
+    },
+    {
+      "id": "fp_kloc.libpng@70",
+      "label": "libpng FP/KLOC (conf>=70)",
+      "value": 1.835,
+      "status": "final",
+      "provenance": {
+        "fp": 141,
+        "loc": 76848,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.libpng@70",
+      "label": "libpng FP/function (conf>=70)",
+      "value": 0.2545,
+      "status": "final",
+      "provenance": {
+        "fp": 141,
+        "nfunc": 554
+      }
+    },
+    {
+      "id": "fp_kloc.libzip@70",
+      "label": "libzip FP/KLOC (conf>=70)",
+      "value": 7.688,
+      "status": "final",
+      "provenance": {
+        "fp": 68,
+        "loc": 8845,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.libzip@70",
+      "label": "libzip FP/function (conf>=70)",
+      "value": 0.1809,
+      "status": "final",
+      "provenance": {
+        "fp": 68,
+        "nfunc": 376
+      }
+    },
+    {
+      "id": "fp_kloc.lrzip_0.631@70",
+      "label": "lrzip_0.631 FP/KLOC (conf>=70)",
+      "value": 5.134,
+      "status": "final",
+      "provenance": {
+        "fp": 54,
+        "loc": 10519,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.lrzip_0.631@70",
+      "label": "lrzip_0.631 FP/function (conf>=70)",
+      "value": 0.0793,
+      "status": "final",
+      "provenance": {
+        "fp": 54,
+        "nfunc": 681
+      }
+    },
+    {
+      "id": "fp_kloc.lrzip_0.641@70",
+      "label": "lrzip_0.641 FP/KLOC (conf>=70)",
+      "value": 5.055,
+      "status": "final",
+      "provenance": {
+        "fp": 54,
+        "loc": 10682,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.lrzip_0.641@70",
+      "label": "lrzip_0.641 FP/function (conf>=70)",
+      "value": 0.0784,
+      "status": "final",
+      "provenance": {
+        "fp": 54,
+        "nfunc": 689
+      }
+    },
+    {
+      "id": "fp_kloc.nasm_2.14rc0@70",
+      "label": "nasm_2.14rc0 FP/KLOC (conf>=70)",
+      "value": 2.219,
+      "status": "final",
+      "provenance": {
+        "fp": 83,
+        "loc": 37402,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.nasm_2.14rc0@70",
+      "label": "nasm_2.14rc0 FP/function (conf>=70)",
+      "value": 0.1072,
+      "status": "final",
+      "provenance": {
+        "fp": 83,
+        "nfunc": 774
+      }
+    },
+    {
+      "id": "fp_kloc.recutils_1.8@70",
+      "label": "recutils_1.8 FP/KLOC (conf>=70)",
+      "value": 5.962,
+      "status": "final",
+      "provenance": {
+        "fp": 156,
+        "loc": 26164,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.recutils_1.8@70",
+      "label": "recutils_1.8 FP/function (conf>=70)",
+      "value": 0.162,
+      "status": "final",
+      "provenance": {
+        "fp": 156,
+        "nfunc": 963
+      }
+    },
+    {
+      "id": "fp_kloc.shapelib_1.5.0@70",
+      "label": "shapelib_1.5.0 FP/KLOC (conf>=70)",
+      "value": 3.89,
+      "status": "final",
+      "provenance": {
+        "fp": 20,
+        "loc": 5141,
+        "dedup": "instance"
+      }
+    },
+    {
+      "id": "fp_per_function.shapelib_1.5.0@70",
+      "label": "shapelib_1.5.0 FP/function (conf>=70)",
+      "value": 0.1471,
+      "status": "final",
+      "provenance": {
+        "fp": 20,
+        "nfunc": 136
+      }
+    },
+    {
+      "id": "fp_kloc_aggregate@70",
+      "label": "Aggregate FP/KLOC over 18 full-sweep libdirs (conf>=70)",
+      "value": 3.462,
+      "status": "partial-pending-sweep",
+      "provenance": {
+        "fp": 2121,
+        "loc": 612703,
+        "note": "full 16-codebase aggregate pending remote sweep"
+      }
+    },
+    {
+      "id": "completeness.binutils_2.27.S7",
+      "label": "binutils_2.27 sweep completeness (verification stage)",
+      "value": "5899/197",
+      "status": "final",
+      "provenance": {
+        "ratio": 29.9442,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.binutils_2.31.1.S7",
+      "label": "binutils_2.31.1 sweep completeness (verification stage)",
+      "value": "5947/356",
+      "status": "final",
+      "provenance": {
+        "ratio": 16.7051,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.bzip2_1.0.6.S7",
+      "label": "bzip2_1.0.6 sweep completeness (verification stage)",
+      "value": "162/162",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.cups_2.4.5.S7",
+      "label": "cups_2.4.5 sweep completeness (verification stage)",
+      "value": "1245/1245",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.curl.S7",
+      "label": "curl sweep completeness (verification stage)",
+      "value": "512/512",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.curl_8.18.0.S7",
+      "label": "curl_8.18.0 sweep completeness (verification stage)",
+      "value": "2820/2820",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.gnu_patch_2.7.6.S7",
+      "label": "gnu_patch_2.7.6 sweep completeness (verification stage)",
+      "value": "660/660",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.graphicsmagick.S7",
+      "label": "graphicsmagick sweep completeness (verification stage)",
+      "value": "2011/2011",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.jpegoptim_1.4.5.S7",
+      "label": "jpegoptim_1.4.5 sweep completeness (verification stage)",
+      "value": "89/89",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.libgd.S7",
+      "label": "libgd sweep completeness (verification stage)",
+      "value": "665/665",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.libming_0.4.8.S7",
+      "label": "libming_0.4.8 sweep completeness (verification stage)",
+      "value": "2991/2991",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.libpng.S7",
+      "label": "libpng sweep completeness (verification stage)",
+      "value": "554/554",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.libzip.S7",
+      "label": "libzip sweep completeness (verification stage)",
+      "value": "376/376",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.lrzip_0.631.S7",
+      "label": "lrzip_0.631 sweep completeness (verification stage)",
+      "value": "681/681",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.lrzip_0.641.S7",
+      "label": "lrzip_0.641 sweep completeness (verification stage)",
+      "value": "689/689",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.nasm_2.14rc0.S7",
+      "label": "nasm_2.14rc0 sweep completeness (verification stage)",
+      "value": "773/774",
+      "status": "final",
+      "provenance": {
+        "ratio": 0.9987,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.recutils_1.8.S7",
+      "label": "recutils_1.8 sweep completeness (verification stage)",
+      "value": "961/963",
+      "status": "final",
+      "provenance": {
+        "ratio": 0.9979,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "completeness.shapelib_1.5.0.S7",
+      "label": "shapelib_1.5.0 sweep completeness (verification stage)",
+      "value": "136/136",
+      "status": "final",
+      "provenance": {
+        "ratio": 1.0,
+        "mode": "full",
+        "experiment": 7
+      },
+      "mode": "full"
+    },
+    {
+      "id": "baseline_agent.claude_code_recall",
+      "label": "claude_code recall over 30",
+      "value": "0/30",
+      "status": "pending",
+      "provenance": {
+        "detected_seqs": [],
+        "parser": "parse_prompt_blocks+parse_verdict",
+        "input": "ai_coding_agents/claude_code_tp_result.txt"
+      },
+      "numerator": 0
+    },
+    {
+      "id": "baseline_agent.cursor_recall",
+      "label": "cursor recall over 30",
+      "value": "0/30",
+      "status": "pending",
+      "provenance": {
+        "detected_seqs": [],
+        "parser": "parse_prompt_blocks+parse_verdict",
+        "input": "ai_coding_agents/cursor_tp_results.txt"
+      },
+      "numerator": 0
+    },
+    {
+      "id": "baseline_agent.codex_recall",
+      "label": "codex recall over 30",
+      "value": "0/30",
+      "status": "pending",
+      "provenance": {
+        "detected_seqs": [],
+        "parser": "parse_prompt_blocks+parse_verdict",
+        "input": "ai_coding_agents/codex_tp_result.txt"
+      },
+      "numerator": 0
+    },
+    {
+      "id": "baseline_web.chatgpt_recall",
+      "label": "chatgpt recall over 30",
+      "value": "0/30",
+      "status": "pending",
+      "provenance": {
+        "detected_seqs": [],
+        "parser": "parse_prompt_blocks+parse_verdict",
+        "input": "web_based_llms/chatgpt_tp_results.txt"
+      },
+      "numerator": 0
+    },
+    {
+      "id": "baseline_web.claude_sonnet_recall",
+      "label": "claude_sonnet recall over 30",
+      "value": "0/30",
+      "status": "pending",
+      "provenance": {
+        "detected_seqs": [],
+        "parser": "parse_prompt_blocks+parse_verdict",
+        "input": "web_based_llms/claude_tp_results.txt"
+      },
+      "numerator": 0
+    },
+    {
+      "id": "baseline_web.gemini_recall",
+      "label": "gemini recall over 30",
+      "value": "0/30",
+      "status": "pending",
+      "provenance": {
+        "detected_seqs": [],
+        "parser": "parse_prompt_blocks+parse_verdict",
+        "input": "web_based_llms/gemini_tp_results.txt"
+      },
+      "numerator": 0
+    },
+    {
+      "id": "baseline_agent.claude_code_negctrl_fp",
+      "label": "claude_code false-positive acceptance (neg-control)",
+      "value": "n/a",
+      "status": "pending",
+      "provenance": {
+        "input": "ai_coding_agents/claude_code_fp_result.txt"
+      }
+    },
+    {
+      "id": "baseline_agent.cursor_negctrl_fp",
+      "label": "cursor false-positive acceptance (neg-control)",
+      "value": "n/a",
+      "status": "pending",
+      "provenance": {
+        "input": "ai_coding_agents/cursor_fp_result.txt"
+      }
+    },
+    {
+      "id": "baseline_agent.codex_negctrl_fp",
+      "label": "codex false-positive acceptance (neg-control)",
+      "value": "n/a",
+      "status": "pending",
+      "provenance": {
+        "input": "ai_coding_agents/codex_fp_result.txt"
+      }
+    },
+    {
+      "id": "baseline_web.chatgpt_negctrl_fp",
+      "label": "chatgpt false-positive acceptance (neg-control)",
+      "value": "n/a",
+      "status": "pending",
+      "provenance": {
+        "input": "web_based_llms/chatgpt_fp_results.txt"
+      }
+    },
+    {
+      "id": "baseline_web.claude_sonnet_negctrl_fp",
+      "label": "claude_sonnet false-positive acceptance (neg-control)",
+      "value": "n/a",
+      "status": "pending",
+      "provenance": {
+        "input": "web_based_llms/claude_fp_results.txt"
+      }
+    },
+    {
+      "id": "baseline_web.gemini_negctrl_fp",
+      "label": "gemini false-positive acceptance (neg-control)",
+      "value": "n/a",
+      "status": "pending",
+      "provenance": {
+        "input": "web_based_llms/gemini_fp_results.txt"
+      }
+    }
+  ]
+}

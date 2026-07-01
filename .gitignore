@@ -1,0 +1,10 @@
+# Reproduction output (regenerated from results/verdicts.tar.gz by reproduce.sh)
+spacewarp/output_sweep/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+# OS / editor
+.DS_Store
+*.swp

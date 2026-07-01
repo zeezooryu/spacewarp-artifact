@@ -1,0 +1,11 @@
+# Scoring/reproduction (reproduce.sh) uses only the Python 3 standard library.
+# The dependencies below are only needed to RE-RUN the pipeline from scratch
+# (which also requires a GPU and a locally served Llama 3.3 70B).
+vllm>=0.6
+torch>=2.3
+transformers>=4.44
+networkx>=3.0
+requests>=2.31
+numpy>=1.26
+# Call-graph extraction additionally requires an LLVM/clang toolchain (clang, llvm-link,
+# opt) available on PATH; see spacewarp/preprocessing/.

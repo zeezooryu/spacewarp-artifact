@@ -1,0 +1,841 @@
+{
+ "metadata": {
+  "description": "Ground truth UAF/double-free CVE data for SpaceWarp ablation + extended-CVE analysis",
+  "version": "1.3",
+  "last_updated": "2026-06-04",
+  "note": "Original 8 benchmark CVEs plus 38 additional CVEs (23 SpaceWarp + 4 Magma + 10 UAFBench + 1 unbuildable iOS-only) sourced from SpaceWarp_UAF_CVE_List.pdf and cross-checked against MITRE/NVD. v1.3: corrected three function lists against the vulnerable-version sources -- MATCH_PER_STREAM_OPT removed (C macro, never a callgraph node); process_ftch removed for n7.1.2 (helper only exists in the 8.0 refactor; FTCH handling is inline in process_frame_obj); grow_init_buf -> read_state_machine for openssl 1.1.0a (grow_init_buf was introduced by the fix commit)."
+ },
+ "default_loc": {
+  "curl": 182088,
+  "libpng": 95088,
+  "libgd": 59801,
+  "libzip": 24366,
+  "graphicsmagick": 339076
+ },
+ "codebases": {
+  "libzip": {
+   "count": 1,
+   "description": "libzip UAF/double-free vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2017-12858",
+     "functions": [
+      "_zip_dirent_read"
+     ],
+     "freed_line": 572,
+     "used_line": 583,
+     "freed_at": "_zip_buffer_free(buffer)",
+     "used_at": "_zip_buffer_free(buffer)",
+     "description": "Double-free in _zip_dirent_read - buffer freed at line 572, freed again at 583",
+     "freed_object": "buffer",
+     "version": "1.2.0 (fixed in 1.3.0)"
+    }
+   ]
+  },
+  "libgd": {
+   "count": 3,
+   "description": "libgd double-free vulnerabilities (3 CVEs)",
+   "note": "All involve gdDPExtractData pattern followed by manual free",
+   "cves": [
+    {
+     "cve": "CVE-2018-1000222",
+     "functions": [
+      "gdImageBmpPtr"
+     ],
+     "freed_line": 91,
+     "used_line": 92,
+     "freed_at": "gdDPExtractData(out, size)",
+     "used_at": "out->gd_free(out)",
+     "file": "src/gd_bmp.c",
+     "description": "Double-free in gdImageBmpPtr - allocation freed in gdDPExtractData (line 91), then freed again (line 92)",
+     "freed_object": "out",
+     "version": "through 2.2.5 (fixed in 2.3.0)"
+    },
+    {
+     "cve": "CVE-2019-6978",
+     "functions": [
+      "gdImageGifPtr",
+      "gdImageJpegPtr",
+      "gdImageWBMPPtr"
+     ],
+     "freed_line": 135,
+     "used_line": 136,
+     "freed_at": "gdDPExtractData(out, size)",
+     "used_at": "out->gd_free(out)",
+     "file": "src/gd_gif_out.c",
+     "description": "Double-free in gdImageGifPtr - freed in gdDPExtractData (lines 134-135), then freed again (line 136)",
+     "additional_locations": [
+      {
+       "function": "gdImageJpegPtr",
+       "freed_line": 241,
+       "used_line": 242,
+       "freed_at": "gdDPExtractData(out, size)",
+       "used_at": "out->gd_free(out)",
+       "file": "src/gd_jpeg.c",
+       "note": "Freed at lines 240-241, double-freed at line 242",
+       "freed_object": "out"
+      },
+      {
+       "function": "gdImageWBMPPtr",
+       "freed_line": 275,
+       "used_line": 276,
+       "freed_at": "gdDPExtractData(out, size)",
+       "used_at": "out->gd_free(out)",
+       "file": "src/gd_wbmp.c",
+       "note": "Freed at lines 274-275, double-freed at line 276",
+       "freed_object": "out"
+      }
+     ],
+     "freed_object": "out",
+     "version": "2.2.5 (fixed in 2.3.0)"
+    },
+    {
+     "cve": "CVE-2021-40145",
+     "functions": [
+      "gdImageGd2Ptr"
+     ],
+     "freed_line": 1126,
+     "used_line": 1127,
+     "freed_at": "gdDPExtractData(out, size)",
+     "used_at": "out->gd_free(out)",
+     "file": "src/gd_gd2.c",
+     "description": "Double-free in gdImageGd2Ptr - freed in gdDPExtractData (lines 1125-1126), then freed again (line 1127)",
+     "freed_object": "out",
+     "version": "through 2.3.2 (DISPUTED by upstream)"
+    }
+   ]
+  },
+  "libpng": {
+   "count": 1,
+   "description": "libpng UAF vulnerability (1 CVE)",
+   "note": "No other related UAF CVEs",
+   "cves": [
+    {
+     "cve": "CVE-2019-7317",
+     "functions": [
+      "png_image_free"
+     ],
+     "freed_line": 4592,
+     "freed_object": "image->opaque",
+     "freed_at": "(void)png_safe_execute(image, png_image_free_function, image)",
+     "used_at": "image->opaque->error_buf dereference inside png_safe_execute after png_image_free_function runs",
+     "file": "png.c",
+     "version": "1.6.0 - 1.6.36 (fixed in 1.6.37)",
+     "cwe": "CWE-416",
+     "fix_commit": "https://github.com/RoninNada/android_external_libpng/commit/c460f301bdc957a758694f424616c85d507e422b",
+     "description": "png_image_free in png.c in libpng 1.6.x before 1.6.37 has a use-after-free because png_image_free_function is called under png_safe_execute. Upstream fix: replace `(void)png_safe_execute(image, png_image_free_function, image);` with a direct `png_image_free_function(image);` call. In our preprocessed source the vulnerable line is png.c:4592 (the (void)png_safe_execute call). Line numbers vary by libpng release: 4517 in libpng 1.6.25, 4597 in the fix-commit's release, 4592 in our preprocessed snapshot. (Per NVD CVE-2019-7317.)",
+     "used_line": null
+    }
+   ]
+  },
+  "curl": {
+   "count": 2,
+   "description": "curl UAF vulnerabilities (2 CVEs)",
+   "note": "Standard LLVM call graph pass (-dot-callgraph) has limitations with indirect calls through bitcasts.",
+   "cves": [
+    {
+     "cve": "CVE-2018-16840",
+     "functions": [
+      "Curl_close"
+     ],
+     "freed_line": 337,
+     "used_line": null,
+     "freed_at": "curl_multi_cleanup(data->multi_easy)",
+     "used_at": "Subsequent code still uses data->multi_easy if non-NULL",
+     "file": "lib/url.c",
+     "version": "7.59.0 - 7.61.1 (fixed in 7.62.0)",
+     "description": "UAF in Curl_close - multi_easy freed at line 337, then subsequent code still uses data->multi_easy if non-NULL",
+     "freed_object": "data->multi_easy"
+    },
+    {
+     "cve": "CVE-2026-3805",
+     "functions": [
+      "smb_parse_url_path"
+     ],
+     "freed_at": "free(smbc->share) when second SMB request reuses connection",
+     "used_at": "strlen(req->path) / memcpy(req->path)",
+     "file": "lib/smb.c",
+     "version": "8.13.0 - 8.18.0 (fixed in 8.19.0)",
+     "description": "UAF in smb_parse_url_path - req->path is a borrowed pointer into needle's smbc->share; when smbc->share is freed on connection reuse, req->path dangles and is read out over the network.",
+     "freed_object": "smbc->share",
+     "freed_line": 1255,
+     "used_line": null
+    }
+   ]
+  },
+  "graphicsmagick": {
+   "count": 4,
+   "description": "GraphicsMagick UAF vulnerabilities (4 CVEs, all 1.3.26 fixed in 1.3.27; CVE-2019-19950 affects 1.4 snapshot)",
+   "note": "CVE-2017-11403, CVE-2017-14103, CVE-2017-11139 share root cause: out-of-order image teardown in MNG/JNG readers.",
+   "cves": [
+    {
+     "cve": "CVE-2017-11403",
+     "functions": [
+      "ReadMNGImage"
+     ],
+     "freed_line": 5050,
+     "used_line": 5051,
+     "freed_object": "previous",
+     "freed_at": "DestroyImageList(previous)",
+     "used_at": "CloseBlob(previous)",
+     "file": "coders/png.c",
+     "version": "1.3.26 (fixed in 1.3.27)",
+     "description": "UAF in ReadMNGImage - at coders/png.c line 5050 DestroyImageList(previous) frees the previously-tracked image list; line 5051 immediately calls CloseBlob(previous) on the freed pointer. The freed object is `previous` (the cached predecessor image), not `image` (which was just assigned the new ReadOnePNGImage/ReadOneJNGImage return value). Lines verified 2026-06-16 against gm_1.3.26/source/coders/png.c AND the analyzed graph body (both agree on 5050/5051); the prior 5143/5144 was off by ~93 vs the actual source and would have rejected a correct right-object detection on the line gate."
+    },
+    {
+     "cve": "CVE-2017-14103",
+     "functions": [
+      "ReadJNGImage",
+      "ReadOneJNGImage"
+     ],
+     "file": "coders/png.c",
+     "version": "1.3.26 (fixed in 1.3.27)",
+     "description": "Incomplete fix for CVE-2017-11403. Same out-of-order teardown leaves a dangling image pointer that is subsequently accessed during JNG parsing.",
+     "freed_line": null,
+     "used_line": null
+    },
+    {
+     "cve": "CVE-2017-11139",
+     "functions": [
+      "ReadJNGImage",
+      "ReadOneJNGImage"
+     ],
+     "file": "coders/png.c",
+     "version": "1.3.26 (fixed in 1.3.27)",
+     "description": "Companion to CVE-2017-11403/14103 in GraphicsMagick 1.3.26 - same class of out-of-order image destruction followed by use as those CVEs.",
+     "freed_line": null,
+     "used_line": null
+    },
+    {
+     "cve": "CVE-2019-19950",
+     "functions": [
+      "ThrowException",
+      "ThrowLoggedException"
+     ],
+     "freed_line": 859,
+     "used_line": 861,
+     "freed_at": "MagickFreeMemory(exception->reason) / MagickFreeMemory(exception->description)",
+     "used_at": "exception->reason = AcquireString(reason)",
+     "file": "magick/error.c",
+     "version": "1.4 snapshot-20190403 Q8",
+     "description": "UAF in ThrowException/ThrowLoggedException - when local reason/description alias exception->reason/description, the field is freed then AcquireString reads from freed memory at line 1034.",
+     "freed_object": "exception->reason"
+    }
+   ]
+  },
+  "ffmpeg": {
+   "count": 3,
+   "description": "FFmpeg UAF/double-free vulnerabilities (3 CVEs)",
+   "cves": [
+    {
+     "cve": "CVE-2024-35365",
+     "functions": [
+      "new_stream_audio"
+     ],
+     "freed_line": 885,
+     "used_line": 886,
+     "freed_at": "ost->apad is aliased to a shared OptionDef string (MATCH_PER_STREAM_OPT at ffmpeg_mux_init.c:885 / av_strdup at 886); av_freep(&ost->apad) on the cleanup path frees it",
+     "used_at": "the OptionDef system frees the same shared pointer again (double-free)",
+     "file": "fftools/ffmpeg_mux_init.c",
+     "version": "n6.1.1",
+     "description": "Double-free of ost->apad in new_stream_audio: apad aliases an OptionDef-owned string, freed by both av_freep and the OptionDef cleanup.",
+     "freed_object": "ost->apad"
+    },
+    {
+     "cve": "CVE-2024-35368",
+     "functions": [
+      "rkmpp_retrieve_frame"
+     ],
+     "freed_at": "av_buffer_unref(&decoder->frames_ref) on the error path in rkmpp_retrieve_frame at rkmppdec.c:356",
+     "used_at": "parent cleanup releases the same frames buffer a second time (double-free)",
+     "file": "libavcodec/rkmppdec.c",
+     "version": "n7.0",
+     "description": "Double-free in the Rockchip MPP decoder: rkmpp_retrieve_frame releases the frames buffer on its error path, then parent cleanup frees it again.",
+     "freed_object": "decoder->frames_ref",
+     "freed_line": 356,
+     "used_line": null
+    },
+    {
+     "cve": "CVE-2025-59734",
+     "functions": [
+      "process_frame_obj"
+     ],
+     "freed_at": "process_frame_obj (via process_ftch->init_buffers) reallocates ctx->stored_frame, freeing the original, at sanm.c:970",
+     "used_at": "a borrowed GetByteContext gb reads the freed chunk and process_ftch writes into it at sanm.c:985 (UAF read/write)",
+     "file": "libavcodec/sanm.c",
+     "version": "before 8.0",
+     "description": "UAF in sanm decoder: init_buffers reallocates ctx->stored_frame (freeing the original) while a borrowed GetByteContext still points into it.",
+     "freed_line": 970,
+     "used_line": 985,
+     "freed_object": "ctx->stored_frame"
+    }
+   ]
+  },
+  "gpac": {
+   "count": 1,
+   "description": "GPAC UAF vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2024-6064",
+     "functions": [
+      "xmt_node_end",
+      "xmt_resolve_od_links"
+     ],
+     "freed_line": 2675,
+     "used_line": 531,
+     "freed_at": "gf_odf_desc_del(desc) frees descriptor tree including child ESDescriptors and nested ObjectDescriptors",
+     "used_at": "xmt_resolve_od_links dereferences the stale l->od (parser->od_links entry still aliasing the freed desc): if (l->od && !l->od->objectDescriptorID)",
+     "file": "src/scene_manager/loader_xmt.c",
+     "version": "2.5-DEV-rev228-g11067ea92-master",
+     "description": "UAF in xmt_node_end - desc tree freed at line 2675; pre-fix cleanup at lines 2676-2682 only pops last matching entry from parser->od_links, leaving dangling references in esd_links/nested ODs that xmt_resolve_od_links later dereferences at line 531. Fixed by commit c1b9c79.",
+     "freed_object": "desc"
+    }
+   ]
+  },
+  "cups": {
+   "count": 1,
+   "description": "CUPS UAF vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2023-34241",
+     "functions": [
+      "cupsdAcceptClient",
+      "cupsdLogClient",
+      "httpGetHostname"
+     ],
+     "freed_line": 197,
+     "used_line": 201,
+     "freed_at": "httpClose(con->http)",
+     "used_at": "cupsdLogClient -> httpGetHostname(con->http, NULL, 0)",
+     "file": "scheduler/client.c",
+     "version": "2.4.5",
+     "description": "UAF in cupsdAcceptClient (scheduler/client.c): httpClose(con->http) frees the _http_t at line 197 (double-lookup IP-resolution-failure branch); con->http is then dereferenced at line 201 via httpGetHostname(con->http, NULL, 0) passed into the cupsdLogClient call at 199. Same free-then-read pattern recurs at 238/242 and 259/263. Fixed by commit 9809947 (save hostname before httpClose). Line numbers verified against local cups_2.4.5 source.",
+     "freed_object": "con->http"
+    }
+   ]
+  },
+  "shapelib": {
+   "count": 1,
+   "description": "shapelib double-free vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2022-0699",
+     "functions": [
+      "split"
+     ],
+     "freed_line": 289,
+     "used_line": 298,
+     "freed_at": "free(copy) at line 289 releases the dupstr-allocated buffer (normal path after the strtok loop)",
+     "used_at": "free(copy) at line 298 on the realloc-failure error path frees the same pointer again (double-free)",
+     "file": "contrib/shpsort.c",
+     "version": "1.5.0",
+     "description": "Double-free (CWE-415) in split(), contrib/shpsort.c: free(copy) at line 289; if the realloc() at line 292 fails, the error branch at lines 293-300 calls free(copy) again at line 298 on the same already-freed pointer. (The free(copy) at line 282 is a separate single free on the in-loop realloc-failure path, before 289 - not the double-free.) Affects shapelib 1.5.0 and earlier (OSGeo/shapelib issue #39). Line numbers verified against local shapelib_1.5.0 source.",
+     "freed_object": "copy"
+    }
+   ]
+  },
+  "libming": {
+   "count": 5,
+   "description": "libming UAF vulnerabilities (5 CVEs, all 0.4.8)",
+   "note": "Shared root cause: parseSWF_DOACTION (util/parser.c:2435) reallocs parserrec->Actions on each iteration; when allocation moves, borrowed pointers into the old array - passed down into decompile* functions - become dangling.",
+   "cves": [
+    {
+     "cve": "CVE-2018-8807",
+     "functions": [
+      "getString",
+      "parseSWF_DOACTION",
+      "decompileCALLFUNCTION"
+     ],
+     "freed_at": "parseSWF_DOACTION realloc (util/parser.c:2435)",
+     "used_at": "getString (util/decompile.c:349) reads through stale Actions pointer; call chain decompileCALLFUNCTION -> newVar_N -> getString (libming issue #129 ASAN)",
+     "file": "util/decompile.c",
+     "version": "0.4.8",
+     "description": "UAF read in getString (decompile.c:349) through the stale Actions array, freed by parseSWF_DOACTION's realloc (parser.c:2435), reached via decompileCALLFUNCTION. Verified against libming issue #129 ASAN; release line numbers match master.",
+     "freed_object": "Actions",
+     "freed_line": 2435,
+     "used_line": 349
+    },
+    {
+     "cve": "CVE-2018-8962",
+     "functions": [
+      "decompileSingleArgBuiltInFunctionCall",
+      "parseSWF_DOACTION"
+     ],
+     "freed_at": "parseSWF_DOACTION realloc (util/parser.c:2435)",
+     "used_at": "getString (util/decompile.c:349) reads through stale Actions pointer; call chain decompileSingleArgBuiltInFunctionCall -> newVar_N -> getString (libming issue #130 ASAN)",
+     "file": "util/decompile.c",
+     "version": "0.4.8",
+     "description": "Same parseSWF_DOACTION realloc root cause (parser.c:2435); UAF read in getString (decompile.c:349) reached via decompileSingleArgBuiltInFunctionCall. Verified against libming issue #130 ASAN.",
+     "freed_object": "Actions",
+     "freed_line": 2435,
+     "used_line": 349
+    },
+    {
+     "cve": "CVE-2018-8963",
+     "functions": [
+      "decompileGETVARIABLE",
+      "parseSWF_DOACTION"
+     ],
+     "freed_at": "parseSWF_DOACTION realloc (util/parser.c:2435)",
+     "used_at": "getName (util/decompile.c:398) reads through stale Actions pointer; call chain decompileGETVARIABLE -> getName (libming issue #130 ASAN)",
+     "file": "util/decompile.c",
+     "version": "0.4.8",
+     "description": "Same root cause (parser.c:2435 realloc); UAF read in getName (decompile.c:398) reached via decompileGETVARIABLE (dangling param arrives via pop()). Verified against libming issue #130 ASAN.",
+     "freed_object": "Actions",
+     "freed_line": 2435,
+     "used_line": 398
+    },
+    {
+     "cve": "CVE-2018-8964",
+     "functions": [
+      "decompileDELETE",
+      "parseSWF_DOACTION"
+     ],
+     "freed_at": "parseSWF_DOACTION realloc (util/parser.c:2435)",
+     "used_at": "getName (util/decompile.c:398) reads through stale Actions pointer; call chain decompileDELETE -> getName (libming issue #130 ASAN)",
+     "file": "util/decompile.c",
+     "version": "0.4.8",
+     "description": "Same root cause (parser.c:2435 realloc); UAF read in getName (decompile.c:398) reached via decompileDELETE. Verified against libming issue #130 ASAN.",
+     "freed_object": "Actions",
+     "freed_line": 2435,
+     "used_line": 398
+    },
+    {
+     "cve": "CVE-2018-9009",
+     "functions": [
+      "decompileJUMP",
+      "parseSWF_DOACTION"
+     ],
+     "freed_at": "parseSWF_DOACTION realloc (util/parser.c:2435)",
+     "used_at": "decompileJUMP (util/decompile.c:1843) reads sactif->Actions[numActions-1] through stale Actions pointer (libming issue #131 ASAN; master line 1857)",
+     "file": "util/decompile.c",
+     "version": "0.4.8",
+     "description": "Same root cause (parser.c:2435 realloc); UAF read directly inside decompileJUMP at sactif->Actions[numActions-1] (decompile.c:1843; master line 1857). Verified against libming issue #131 ASAN.",
+     "freed_object": "Actions",
+     "freed_line": 2435,
+     "used_line": 1843
+    }
+   ]
+  },
+  "lrzip": {
+   "count": 6,
+   "description": "lrzip UAF vulnerabilities (4 SpaceWarp + 2 UAFBench, mostly 0.631)",
+   "cves": [
+    {
+     "cve": "CVE-2017-8846",
+     "functions": [
+      "read_stream",
+      "fill_buffer",
+      "lzma_decompress_buf"
+     ],
+     "freed_line": 1574,
+     "used_line": 1747,
+     "freed_at": "fill_buffer frees s->buf at stream.c:1574 (buffer allocated as ucthread->s_buf at stream.c:546 in lzma_decompress_buf)",
+     "used_at": "read_stream reads freed s->buf via memcpy at stream.c:1747; fill_buffer is invoked from read_stream at stream.c:1755",
+     "file": "stream.c",
+     "version": "0.631",
+     "description": "UAF in read_stream: fill_buffer frees the per-stream buffer s->buf (=sinfo->s[streamno].buf); read_stream then derefs it via memcpy. Double-free twin tracked as CVE-2018-11496 (issue #96).",
+     "freed_object": "s->buf"
+    },
+    {
+     "cve": "CVE-2018-5747",
+     "functions": [
+      "ucompthread",
+      "close_stream_in"
+     ],
+     "file": "stream.c",
+     "version": "0.631",
+     "description": "Race-UAF: main thread close_stream_in frees the global ucthread array while a worker thread in ucompthread still dereferences it.",
+     "freed_line": 1839,
+     "used_line": 1519,
+     "freed_object": "ucthread",
+     "freed_at": "close_stream_in frees the global ucthread array via free(ucthread) at stream.c:1839 (allocated by open_stream_in)",
+     "used_at": "ucompthread reads uci->c_type (uci=&ucthread[i]) at stream.c:1519 on a worker thread after close_stream_in freed ucthread"
+    },
+    {
+     "cve": "CVE-2021-27347",
+     "functions": [
+      "close_stream_in",
+      "lzma_decompress_buf"
+     ],
+     "freed_line": 1839,
+     "used_line": 546,
+     "file": "stream.c",
+     "version": "0.631",
+     "description": "Regression of the ucthread race-UAF: close_stream_in racing a worker thread's lzma_decompress_buf write to ucthread->s_buf; the earlier fix was incomplete.",
+     "freed_object": "ucthread",
+     "freed_at": "close_stream_in frees the global ucthread array via free(ucthread) at stream.c:1839",
+     "used_at": "lzma_decompress_buf writes ucthread->s_buf at stream.c:546 on a worker thread after the free (regression of the same ucthread race)"
+    },
+    {
+     "cve": "CVE-2022-26291",
+     "functions": [
+      "zpaq_decompress_buf",
+      "clear_rulist"
+     ],
+     "version": "0.641",
+     "description": "Cross-file race-UAF between zpaq_decompress_buf() (stream.c:449, use) and clear_rulist() (runzip.c:255, free) over the shared sinfo->ucthreads array.",
+     "freed_line": 255,
+     "used_line": 449,
+     "freed_object": "sinfo->ucthreads",
+     "file": "runzip.c / stream.c",
+     "freed_file": "runzip.c",
+     "used_file": "stream.c",
+     "freed_at": "clear_rulist frees sinfo->ucthreads via dealloc(sinfo->ucthreads) at runzip.c:255",
+     "used_at": "zpaq_decompress_buf reads ucthread->u_len at stream.c:449 after clear_rulist freed the ucthreads array (cross-thread, cross-file race-UAF)"
+    },
+    {
+     "cve": "CVE-2018-11496",
+     "functions": [
+      "read_stream",
+      "decompress_file"
+     ],
+     "freed_at": "Decompressed buffer freed",
+     "used_at": "read_stream at stream.c:1756 uses freed buffer",
+     "file": "stream.c / lrzip.c",
+     "version": "0.631",
+     "description": "[UAFBench] UAF in read_stream at stream.c:1756 - decompressed buffer used after being freed. decompress_file in lrzip.c:838 lacks size validation that would have prevented the corrupted-file path from reaching the UAF.",
+     "freed_line": 1755,
+     "used_line": 1747
+    },
+    {
+     "cve": "CVE-2018-10685",
+     "functions": [
+      "lzma_decompress_buf"
+     ],
+     "file": "stream.c",
+     "version": "0.631",
+     "description": "[UAFBench] Use-after-free in lzma_decompress_buf - the same malloc'd buffer is freed while still referenced by the decompression loop.",
+     "freed_line": 569,
+     "used_line": 572,
+     "cwe": "CWE-416",
+     "freed_object": "c_buf",
+     "freed_file": "stream.c",
+     "used_file": "stream.c",
+     "freed_at": "free(c_buf) (stream.c:569)",
+     "used_at": "ucthread->s_buf = c_buf (stream.c:572)",
+     "notes": "GT pinned 2026-06-20 from lrzip_0.631 stream.c source: on the length-mismatch fall-through path (564->569->572), c_buf is freed at 569 then re-stored into ucthread->s_buf at 572, leaving s_buf dangling for the caller's decompression loop. Verified against NVD CVE-2018-10685 (UAF in lzma_decompress_buf)."
+    }
+   ]
+  },
+  "libxml2": {
+   "count": 5,
+   "description": "libxml2 UAF vulnerabilities (3 SpaceWarp + 2 Magma)",
+   "cves": [
+    {
+     "cve": "CVE-2024-25062",
+     "functions": [
+      "xmlNewDocNodeEatName",
+      "xmlTextReaderRead",
+      "xmlValidatePopElement"
+     ],
+     "freed_line": null,
+     "used_line": 5880,
+     "freed_at": "XInclude expansion in xmlTextReaderRead (xmlreader.c) frees/replaces the node when backtracking; in 2.9.3 the XInclude block has no XML_TEXTREADER_BACKTRACK guard",
+     "used_at": "xmlValidatePopElement (valid.c:5880) dereferences the freed node during DTD validate-on-pop",
+     "file_freed": "xmlreader.c",
+     "file_used": "valid.c",
+     "version": "before 2.11.7 and 2.12.x before 2.12.5",
+     "description": "UAF affecting libxml2 with XMLReader API, DTD validation, and XInclude expansion all enabled. Confirmed by ASan trace.",
+     "file": "xmlreader.c / valid.c",
+     "freed_file": "xmlreader.c",
+     "used_file": "valid.c",
+     "freed_object": "validated element node"
+    },
+    {
+     "cve": "CVE-2024-56171",
+     "functions": [
+      "xmlSchemaIDCFillNodeTables",
+      "xmlSchemaBubbleIDCNodeTables"
+     ],
+     "freed_at": "xmlSchemaItemListAdd(bind->dupls, ...) reallocates the items array at xmlschemas.c:23443, invalidating the cached dupls pointer (same in xmlSchemaBubbleIDCNodeTables @23660)",
+     "used_at": "stale dupls[j] dereferenced at xmlschemas.c:23371 on a later iteration",
+     "file": "xmlschemas.c",
+     "version": "before 2.12.10 and 2.13.x before 2.13.6",
+     "description": "UAF in xmlSchemaIDCFillNodeTables and xmlSchemaBubbleIDCNodeTables - bubble-up propagation path still holds cached pointers after node tables are freed.",
+     "freed_line": 23443,
+     "used_line": 23371,
+     "freed_object": "dupls (bind->dupls->items IDC duplicate-node array)"
+    },
+    {
+     "cve": "CVE-2023-45322",
+     "functions": [
+      "xmlUnlinkNode"
+     ],
+     "freed_at": "xmlFreeNodeList frees the partial copied DTD list in xmlStaticCopyNodeList error cleanup, leaving doc->intSubset dangling (free path is 2.12.x-era; DISPUTED)",
+     "used_at": "xmlUnlinkNode (tree.c) dereferences the dangling doc->intSubset",
+     "file": "tree.c",
+     "version": "through 2.11.5 (DISPUTED by upstream)",
+     "description": "UAF in xmlUnlinkNode - a memory-allocation failure during node unlinking leaves the tree in an inconsistent state with a dangling pointer that is subsequently dereferenced. DISPUTED - upstream position is that an attacker cannot reliably control when allocations fail.",
+     "freed_line": null,
+     "used_line": null,
+     "freed_object": "doc->intSubset (DTD node list)"
+    },
+    {
+     "cve": "CVE-2016-1836",
+     "functions": [
+      "xmlDictComputeFastKey",
+      "xmlParseNCNameComplex"
+     ],
+     "freed_at": "the input buffer is grown/reallocated during parsing, invalidating the cached `end` pointer",
+     "used_at": "xmlDictLookup(ctxt->dict, end - len, len) at parser.c:3528 in xmlParseNCNameComplex uses the stale `end`",
+     "file": "parser.c / dict.c",
+     "version": "2.9.3 and earlier (fixed in 2.9.4)",
+     "description": "[Magma] Heap UAF in xmlDictComputeFastKey, reachable via xmlParseNCNameComplex. Pre-fix code stored xmlChar* pointer into input buffer; when parser had to grow/relocate it, saved pointer became dangling. Fixed by Bug 759398 (commit 45752d2c).",
+     "freed_line": null,
+     "used_line": 3528,
+     "freed_object": "end (cached pointer into ctxt->input->cur)"
+    },
+    {
+     "cve": "CVE-2016-1837",
+     "functions": [
+      "htmlParsePubidLiteral",
+      "htmlParseSystemLiteral"
+     ],
+     "freed_at": "the input buffer is grown during NEXT, invalidating the cached `q` pointer",
+     "used_at": "xmlStrndup(q, CUR_PTR - q) at HTMLparser.c:2780/2792 (htmlParseSystemLiteral) and 2829/2841 (htmlParsePubidLiteral) reads the stale `q`",
+     "file": "HTMLparser.c",
+     "version": "2.9.3 and earlier (fixed in 2.9.4)",
+     "description": "[Magma] Two heap UAF sites in libxml2's HTML push parser: htmlParsePubidLiteral and htmlParseSystemLiteral cache a buffer pointer across a routine that may trigger input-buffer reallocation.",
+     "freed_line": null,
+     "used_line": 2780,
+     "freed_object": "q (cached CUR_PTR into the input buffer)"
+    }
+   ]
+  },
+  "imagemagick": {
+   "count": 3,
+   "description": "ImageMagick UAF/double-free vulnerabilities (3 CVEs)",
+   "cves": [
+    {
+     "cve": "CVE-2025-65955",
+     "functions": [
+      "Magick::Options::fontFamily",
+      "Magick::Options::font",
+      "DestroyDrawInfo"
+     ],
+     "freed_at": "Magick::Options::fontFamily does _drawInfo->family = RelinquishMagickMemory(_drawInfo->font) at Options.cpp:313 \u2014 frees the WRONG pointer (font), does not null it, and assigns the freed result to family",
+     "used_at": "DestroyDrawInfo frees _drawInfo->font again via DestroyString(draw_info->font) at MagickCore/draw.c:986 -> double-free (CWE-415); the same-file Options::font reuse (Options.cpp:292) is the alternate second-free path; pre-destruction access is a UAF (CWE-416)",
+     "file": "Magick++/lib/Options.cpp / MagickCore/draw.c",
+     "version": "before 7.1.2-9 and 6.9.13-34",
+     "description": "Double-free in Magick++ (the only C++ entry). Empty-family branch frees _drawInfo->font without nullifying, then aliases _drawInfo->family to the freed chunk. Pre-destruction access triggers UAF (CWE-416).",
+     "freed_file": "Options.cpp",
+     "used_file": "draw.c",
+     "freed_object": "_drawInfo->font",
+     "freed_line": 313,
+     "used_line": 986
+    },
+    {
+     "cve": "CVE-2026-25983",
+     "functions": [
+      "MSLStartElement",
+      "ReadBlobString"
+     ],
+     "freed_at": "an MSL operation-element handler clones-and-swaps the current image, freeing the old one via DestroyImage(msl_info->image[n]) in MSLStartElement (coders/msl.c)",
+     "used_at": "ReadBlobString dereferences a cached stale Image pointer during continued MSL parsing (8-byte UAF read), coders/msl.c",
+     "file": "coders/msl.c",
+     "version": "before 7.1.2-15 and 6.9.13-40",
+     "description": "8-byte UAF read in MSL decoder. Fixed in 7.1.2-15 and 6.9.13-40.",
+     "freed_line": null,
+     "used_line": null,
+     "freed_object": "msl_info->image[n] (the swapped-out Image)"
+    },
+    {
+     "cve": "CVE-2026-28687",
+     "functions": [
+      "MSLStartElement"
+     ],
+     "file": "coders/msl.c",
+     "version": "before 7.1.2-16 and 6.9.13-41",
+     "description": "Follow-on heap UAF in the MSL decoder discovered after the CVE-2026-25983 fix proved incomplete. Fixed in 7.1.2-16 and 6.9.13-41.",
+     "freed_line": null,
+     "used_line": null,
+     "freed_object": "Image (MSL decoder, follow-on free)",
+     "freed_at": "follow-on free in the MSL decoder (MSLStartElement, coders/msl.c) after the incomplete CVE-2026-25983 fix",
+     "used_at": "access to freed memory via a crafted MSL file (coders/msl.c; NVD description generic)"
+    }
+   ]
+  },
+  "openssl": {
+   "count": 1,
+   "description": "OpenSSL UAF vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2016-6309",
+     "functions": [
+      "state_machine",
+      "BUF_MEM_grow_clean",
+      "read_state_machine"
+     ],
+     "freed_at": "BUF_MEM_grow_clean(s->init_buf) at ssl/statem/statem.c:548 (in read_state_machine) reallocates/relocates s->init_buf; the realloc body is in crypto/buffer/buffer.c",
+     "used_at": "PACKET_buf_init(&pkt, s->init_msg, len) at ssl/statem/statem.c:570 dereferences the stale s->init_msg pointing into the old (freed) buffer",
+     "file": "ssl/statem/statem.c",
+     "version": "1.1.0a only (fixed in 1.1.0b)",
+     "description": "UAF in read_state_machine (1.1.0a only, fixed 1.1.0b): BUF_MEM_grow_clean reallocs/relocates s->init_buf, leaving s->init_msg (and other refs into the old buffer) dangling; the state machine then uses s->init_msg.",
+     "freed_line": 548,
+     "used_line": 570,
+     "freed_object": "s->init_buf (SSL handshake buffer; the stale reference is s->init_msg)"
+    }
+   ]
+  },
+  "bzip2": {
+   "count": 1,
+   "description": "bzip2 UAF vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2016-3189",
+     "functions": [
+      "bzip2recover"
+     ],
+     "freed_at": "bsClose(bsWr) at bzip2recover.c:459 closes/frees the per-block output stream, but outFile is not set to NULL",
+     "used_at": "the next block writes to the freed stream via bsPutUChar(bsWr) at bzip2recover.c:455 (and bsPutBit at 448)",
+     "file": "bzip2recover.c",
+     "version": "1.0.6 (fixed in 1.0.7)",
+     "description": "UAF in bzip2recover main: after a block's output stream is closed with bsClose, outFile is left non-NULL, so the next block reuses the freed bsWr stream (crash in bsPutUChar/bsPutBit).",
+     "freed_line": 459,
+     "used_line": 455,
+     "freed_object": "bsWr (per-block output BitStream wrapping outFile)"
+    }
+   ]
+  },
+  "binutils": {
+   "count": 2,
+   "description": "binutils/libiberty UAF vulnerabilities (2 CVEs)",
+   "cves": [
+    {
+     "cve": "CVE-2016-4487",
+     "functions": [
+      "squangle_mop_up"
+     ],
+     "freed_at": "squangle_mop_up frees work->btypevec at cplus-dem.c:1238 and nulls it (1239) but leaves work->bsize non-zero",
+     "used_at": "a later demangle reads from->btypevec[i] at cplus-dem.c:1289 because the stale non-zero bsize makes it skip reallocation, writing into the freed region",
+     "file": "libiberty/cplus-dem.c",
+     "version": "libiberty (binutils) prior to GCC fix r234608 / binutils 2.32",
+     "description": "UAF in libiberty: squangle_mop_up frees/NULLs work->btypevec but leaves bsize non-zero; the next demangle reuses the stale bsize and dereferences the freed btypevec.",
+     "freed_object": "work->btypevec",
+     "freed_line": 1238,
+     "used_line": 1289
+    },
+    {
+     "cve": "CVE-2018-20623",
+     "functions": [
+      "error",
+      "process_archive"
+     ],
+     "freed_at": "process_archive frees the archive member name (free(qualified_name)) at readelf.c:18992 on the error path",
+     "used_at": "error() in elfcomm.c:34 formats/prints the now-freed archive header field via its varargs",
+     "file": "binutils/readelf.c / binutils/elfcomm.c",
+     "version": "2.31.1",
+     "description": "Cross-file UAF: process_archive (readelf.c) releases archive-member memory on the error path, then error() (elfcomm.c) prints the freed field.",
+     "freed_line": 18992,
+     "used_line": 34,
+     "freed_file": "readelf.c",
+     "used_file": "elfcomm.c",
+     "freed_object": "qualified_name (archive member name buffer)"
+    }
+   ]
+  },
+  "nasm": {
+   "count": 1,
+   "description": "NASM UAF vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2017-10686",
+     "functions": [
+      "pp_getline",
+      "detoken",
+      "delete_Token",
+      "new_Token"
+     ],
+     "freed_at": "detoken (reached from pp_getline) frees the token text via nasm_free(t->text) at asm/preproc.c:1298",
+     "used_at": "delete_Token frees the same t->text again via nasm_free(t->text) at asm/preproc.c:1236 (double-free / tcache abort)",
+     "file": "asm/preproc.c",
+     "version": "2.14rc0",
+     "description": "UAF/double-free in nasm preprocessor: a token chunk's text freed by detoken() (called from pp_getline) is freed again by delete_Token (and reused by detoken), causing tcache corruption / OOB write.",
+     "freed_line": 1298,
+     "used_line": 1236,
+     "freed_object": "t->text (token text buffer)"
+    }
+   ]
+  },
+  "jpegoptim": {
+   "count": 1,
+   "description": "jpegoptim double-free vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2018-11416",
+     "functions": [
+      "main"
+     ],
+     "freed_at": "the FREE_LINE_BUF cleanup macro frees outbuffer at jpegoptim.c:647 (free(outbuffer)) without setting it to NULL",
+     "used_at": "the binary_search_loop frees the same already-freed outbuffer again via free(outbuffer) at jpegoptim.c:679 (double-free)",
+     "file": "jpegoptim.c",
+     "version": "1.4.5 (fixed in 1.4.6)",
+     "description": "Double-free in jpegoptim main: a cleanup/error path frees outbuffer without nulling it, then the binary-search loop frees outbuffer again.",
+     "freed_line": 647,
+     "used_line": 679,
+     "freed_object": "outbuffer (in-memory JPEG output buffer)"
+    }
+   ]
+  },
+  "recutils": {
+   "count": 1,
+   "description": "GNU Recutils double-free vulnerability (1 CVE)",
+   "cves": [
+    {
+     "cve": "CVE-2019-6455",
+     "functions": [
+      "rec_mset_elem_destroy",
+      "rec_mset_elem_dispose_fn",
+      "rec_rset_comment_disp_fn",
+      "rec_comment_destroy"
+     ],
+     "freed_line": 49,
+     "used_line": 905,
+     "freed_at": "rec_comment_destroy frees the comment string via free(comment) at rec-comment.c:49",
+     "used_at": "rec_mset_elem_destroy frees the same chunk again through the dispose callback disp_fn[type](elem->data) at rec-mset.c:905",
+     "file": "src/rec-comment.c / src/rec-mset.c",
+     "version": "1.8",
+     "description": "Cross-file double-free: a comment string freed by rec_comment_destroy (rec-comment.c:49) is freed again during a second pass over the element list via rec_mset_elem_destroy's dispose callback (rec-mset.c:905).",
+     "freed_file": "rec-comment.c",
+     "used_file": "rec-mset.c",
+     "freed_object": "comment (the comment string, strdup'd in rec_comment_new at rec-comment.c:43)"
+    }
+   ]
+  },
+  "gnu_patch": {
+   "count": 2,
+   "description": "GNU patch double-free vulnerabilities (2 CVEs, same site)",
+   "cves": [
+    {
+     "cve": "CVE-2018-6952",
+     "functions": [
+      "another_hunk"
+     ],
+     "freed_at": "Hunk-parser frees an entry of the p_line[] array on an error/abort path",
+     "used_at": "p_line[p_end] freed again during higher-level cleanup at function exit",
+     "file": "pch.c",
+     "version": "through 2.7.6",
+     "description": "[UAFBench] Double free in another_hunk, reachable by feeding a crafted unified-diff to patch. Upstream commit 9c986353e420 was an incomplete fix - see CVE-2019-20633.",
+     "freed_object": "p_line[p_end]",
+     "freed_line": 1529,
+     "used_line": 1184
+    },
+    {
+     "cve": "CVE-2019-20633",
+     "functions": [
+      "another_hunk"
+     ],
+     "freed_at": "free(p_line[p_end])",
+     "used_at": "free(p_line[p_end]) again",
+     "file": "pch.c",
+     "version": "through 2.7.6 (regression of incomplete CVE-2018-6952 fix)",
+     "description": "[UAFBench] GNU patch <=2.7.6 still contains the free(p_line[p_end]) double free in another_hunk. As of late 2023, no complete upstream fix per Debian/Ubuntu security trackers.",
+     "freed_object": "p_line[p_end]",
+     "freed_line": 1184,
+     "used_line": 1529
+    }
+   ]
+  }
+ }
+}

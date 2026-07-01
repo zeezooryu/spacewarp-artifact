@@ -1,0 +1,899 @@
+{
+    "directed": true,
+    "multigraph": true,
+    "graph": {},
+    "nodes": [
+        {
+            "id": "print_version",
+            "func": "196: void print_version() \n197: {\n198:   struct jpeg_error_mgr jcerr, *err;\n199: \n200:   \n201:   printf(PROGRAMNAME \" v%s  %s\\n\",VERSIO,HOST_TYPE);\n202:   printf(COPYRIGHT \"\\n\");\n203: \n204:   if (!(err=jpeg_std_error(&jcerr)))\n205:     fatal(\"jpeg_std_error() failed\");\n206: \n207:   printf(\"\\nlibjpeg version: %s\\n%s\\n\",\n208: \t err->jpeg_message_table[JMSG_VERSION],\n209: \t err->jpeg_message_table[JMSG_COPYRIGHT]);\n210: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "printf"
+        },
+        {
+            "id": "fatal",
+            "func": "175: void fatal(const char *format, ...)\n176: {\n177:   va_list args;\n178: \n179:   fprintf(stderr, PROGRAMNAME \": \");\n180:   va_start(args,format);\n181:   vfprintf(stderr, format, args);\n182:   va_end(args);\n183:   fprintf(stderr,\"\\n\");\n184:   fflush(stderr);\n185: \n186:   exit(3);\n187: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "jpeg_std_error"
+        },
+        {
+            "id": "print_usage",
+            "func": "149: void print_usage(void) \n150: {\n151:   fprintf(stderr,PROGRAMNAME \" v\" VERSIO \"  \" COPYRIGHT \"\\n\");\n152: \n153:   fprintf(stderr,\n154: \t  \"Usage: \" PROGRAMNAME \" [options] <filenames> \\n\\n\"\n155: \t  \"  -d<path>, --dest=<path>\\n\"\n156: \t  \"                    specify alternative destination directory for \\n\"\n157: \t  \"                    optimized files (default is to overwrite originals)\\n\"\n158: \t  \"  -f, --force       force optimization\\n\"\n159: \t  \"  -h, --help        display this help and exit\\n\"\n160: \t  \"  -m<quality>, --max=<quality>\\n\"\n161: \t  \"                    set maximum image quality factor (disables lossless\\n\"\n162: \t  \"                    optimization mode, which is by default on)\\n\"\n163: \t  \"                    Valid quality values: 0 - 100\\n\"\n164: \t  \"  -n, --noaction    don't really optimize files, just print results\\n\"\n165: \t  \"  -S<size>, --size=<size>\\n\"\n166: \t  \"                    Try to optimize file to given size (disables lossless\\n\"\n167: \t  \"                    optimization mode). Target size is specified either in\\n\"\n168: \t  \"                    kilo bytes (1 - n) or as percentage (1%% - 99%%)\\n\"\n169: \t  \"  -T<threshold>, --threshold=<threshold>\\n\"\n170: \t  \"                    keep old file if the gain is below a threshold (%%)\\n\"\n171: \t  \"  -b, --csv         print progress info in CSV format\\n\"\n172: \t  \"  -o, --overwrite   overwrite target file even if it exists (meaningful\\n\"\n173:           \"                    only when used with -d, --dest option)\\n\"\n174: \t  \"  -p, --preserve    preserve file timestamps\\n\"\n175: \t  \"  -P, --preserve-perms\\n\"\n176:           \"                    preserve original file permissions by overwriting it\\n\"\n177: \t  \"  -q, --quiet       quiet mode\\n\"\n178: \t  \"  -t, --totals      print totals after processing all files\\n\"\n179: \t  \"  -v, --verbose     enable verbose mode (positively chatty)\\n\"\n180: \t  \"  -V, --version     print program version\\n\\n\"\n181: \t  \"  -s, --strip-all   strip all markers from output file\\n\"\n182: \t  \"  --strip-none      do not strip any markers\\n\"\n183: \t  \"  --strip-com       strip Comment markers from output file\\n\"\n184: \t  \"  --strip-exif      strip Exif markers from output file\\n\"\n185: \t  \"  --strip-iptc      strip IPTC/Photoshop (APP13) markers from output file\\n\"\n186: \t  \"  --strip-icc       strip ICC profile markers from output file\\n\"\n187: \t  \"  --strip-xmp       strip XMP markers markers from output file\\n\"\n188: \t  \"\\n\"\n189: \t  \"  --all-normal      force all output files to be non-progressive\\n\"\n190: \t  \"  --all-progressive force all output files to be progressive\\n\"\n191: \t  \"  --stdout          send output to standard output (instead of a file)\\n\"\n192: \t  \"  --stdin           read input from standard input (instead of a file)\\n\"\n193: \t  \"\\n\\n\");\n194: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "fprintf"
+        },
+        {
+            "id": "strncat"
+        },
+        {
+            "id": "warn",
+            "func": "189: void warn(const char *format, ...)\n190: {\n191:   va_list args;\n192: \n193:   if (quiet_mode) return;\n194: \n195:   fprintf(stderr, PROGRAMNAME \": \");\n196:   va_start(args,format);\n197:   vfprintf(stderr, format, args);\n198:   va_end(args);\n199:   fprintf(stderr,\"\\n\");\n200:   fflush(stderr);\n201: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "llvm.va_start"
+        },
+        {
+            "id": "vfprintf"
+        },
+        {
+            "id": "llvm.va_end"
+        },
+        {
+            "id": "fflush"
+        },
+        {
+            "id": "strncpy"
+        },
+        {
+            "id": "splitdir",
+            "func": "139: char *splitdir(const char *pathname, char *buf, int buflen)\n140: {\n141:   char *s = NULL;\n142:   int size = 0;\n143: \n144:   if (!pathname || !buf || buflen < 2) return NULL;\n145: \n146:   if ((s = strrchr(pathname,DIR_SEPARATOR_C))) size = (s-pathname)+1;\n147:   if (size >= buflen) return NULL;\n148:   if (size > 0) memcpy(buf,pathname,size);\n149:   buf[size]=0;\n150: \n151:   return buf;\n152: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "strrchr"
+        },
+        {
+            "id": "llvm.memcpy.p0.p0.i64"
+        },
+        {
+            "id": "is_file",
+            "func": "59: int is_file(const char *filename, struct stat *st)\n60: {\n61:  struct stat buf;\n62: \n63:  if (!filename) return 0;\n64:  if (lstat(filename,&buf) != 0) return 0;\n65:  if (st) *st=buf;\n66:  if (S_ISREG(buf.st_mode)) return 1;\n67:  return 0;\n68: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "lstat"
+        },
+        {
+            "id": "fopen"
+        },
+        {
+            "id": "_setjmp"
+        },
+        {
+            "id": "jpeg_abort_decompress"
+        },
+        {
+            "id": "fclose"
+        },
+        {
+            "id": "free"
+        },
+        {
+            "id": "jpeg_save_markers"
+        },
+        {
+            "id": "jpeg_stdio_src"
+        },
+        {
+            "id": "jpeg_read_header"
+        },
+        {
+            "id": "file_size",
+            "func": "38: long file_size(FILE *fp)\n39: {\n40:   struct stat buf;\n41: \n42:   if (!fp) return -1;\n43:   if (fstat(fileno(fp),&buf)) return -2;\n44:   return (long)buf.st_size;\n45: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "fileno"
+        },
+        {
+            "id": "fstat"
+        },
+        {
+            "id": "jpeg_start_decompress"
+        },
+        {
+            "id": "malloc"
+        },
+        {
+            "id": "jpeg_read_scanlines"
+        },
+        {
+            "id": "jpeg_read_coefficients"
+        },
+        {
+            "id": "file_exists",
+            "func": "71: int file_exists(const char *pathname)\n72: {\n73:   struct stat buf;\n74: \n75:   if (!pathname) return 0;\n76:   if (stat(pathname,&buf) != 0) return 0;\n77:   return 1;\n78: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "stat"
+        },
+        {
+            "id": "jpeg_abort_compress"
+        },
+        {
+            "id": "jpeg_memory_dest",
+            "func": "84: void jpeg_memory_dest (j_compress_ptr cinfo, unsigned char **bufptr, size_t *bufsizeptr, size_t incsize)\n85: {\n86:   jpeg_memory_destination_ptr dest;\n87: \n88:   if (!cinfo || !bufptr || !bufsizeptr) \n89:     fatal(\"invalid call to jpeg_memory_dest()\");\n90:   if (!*bufptr || *bufsizeptr == 0) \n91:     fatal(\"invalid buffer passed to jpeg_memory_dest()\");\n92:   \n93: \n94:   /* allocate destination manager object for compress object, if needed */\n95:   if (!cinfo->dest) {\n96:     cinfo->dest = (struct jpeg_destination_mgr *)\n97:       (*cinfo->mem->alloc_small) ( (j_common_ptr) cinfo,\n98: \t\t\t\t   JPOOL_PERMANENT,\n99: \t\t\t\t   sizeof(jpeg_memory_destination_mgr) );\n100:   }\n101: \n102:   dest = (jpeg_memory_destination_ptr)cinfo->dest;\n103: \n104:   dest->buf_ptr = bufptr;\n105:   dest->buf = *bufptr;\n106:   dest->bufsize_ptr = bufsizeptr;\n107:   dest->bufsize = *bufsizeptr;\n108:   dest->incsize = incsize;\n109: \n110:   dest->pub.init_destination = jpeg_memory_init_destination;\n111:   dest->pub.empty_output_buffer = jpeg_memory_empty_output_buffer;\n112:   dest->pub.term_destination = jpeg_memory_term_destination;\n113: }",
+            "file": "jpegdest.c"
+        },
+        {
+            "id": "splitname",
+            "func": "154: char *splitname(const char *pathname, char *buf, int buflen)\n155: {\n156:   const char *s = NULL;\n157:   int size = 0;\n158: \n159:   if (!pathname || !buf || buflen < 2) return NULL;\n160: \n161:   if ((s = strrchr(pathname,DIR_SEPARATOR_C))) {\n162:     s++;\n163:   } else {\n164:     s=pathname;\n165:   }\n166: \n167:   size=strlen(s);\n168:   if (size >= buflen) return NULL;\n169:   if (size > 0) memcpy(buf,s,size);\n170:   buf[size]=0;\n171: \n172:   return buf;\n173: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "strlen"
+        },
+        {
+            "id": "jpeg_set_defaults"
+        },
+        {
+            "id": "jpeg_set_quality"
+        },
+        {
+            "id": "jpeg_simple_progression"
+        },
+        {
+            "id": "jpeg_start_compress"
+        },
+        {
+            "id": "jpeg_write_scanlines"
+        },
+        {
+            "id": "jpeg_copy_critical_parameters"
+        },
+        {
+            "id": "jpeg_write_coefficients"
+        },
+        {
+            "id": "jpeg_finish_compress"
+        },
+        {
+            "id": "llvm.abs.i64"
+        },
+        {
+            "id": "llvm.abs.i32"
+        },
+        {
+            "id": "llvm.floor.f64"
+        },
+        {
+            "id": "jpeg_finish_decompress"
+        },
+        {
+            "id": "fwrite"
+        },
+        {
+            "id": "snprintf"
+        },
+        {
+            "id": "copy_file",
+            "func": "93: int copy_file(const char *srcfile, const char *dstfile)\n94: {\n95:   FILE *in,*out;\n96:   unsigned char buf[COPY_BUF_SIZE];\n97:   int r,w;\n98:   int err=0;\n99: \n100:   if (!srcfile || !dstfile) return -1;\n101: \n102:   in=fopen(srcfile,\"rb\");\n103:   if (!in) {\n104:     warn(\"failed to open file for reading: %s\", srcfile);\n105:     return -2;\n106:   }\n107:   out=fopen(dstfile,\"wb\");\n108:   if (!out) {\n109:     fclose(in);\n110:     warn(\"failed to open file for writing: %s\", dstfile);\n111:     return -3;\n112:   }\n113: \n114: \n115:   do {\n116:     r=fread(buf,1,sizeof(buf),in);\n117:     if (r > 0) {\n118:       w=fwrite(buf,1,r,out);\n119:       if (w != r) {\n120: \terr=1;\n121: \twarn(\"error writing to file: %s\", dstfile);\n122: \tbreak;\n123:       }\n124:     } else {\n125:       if (ferror(in)) {\n126: \t  err=2;\n127: \t  warn(\"error reading file: %s\", srcfile);\n128: \t  break;\n129:       }\n130:     }\n131:   } while (!feof(in));\n132: \n133:   fclose(out);\n134:   fclose(in);\n135:   return err;\n136: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "feof"
+        },
+        {
+            "id": "ferror"
+        },
+        {
+            "id": "fread"
+        },
+        {
+            "id": "getpid"
+        },
+        {
+            "id": "mkstemps"
+        },
+        {
+            "id": "fdopen"
+        },
+        {
+            "id": "utime"
+        },
+        {
+            "id": "delete_file",
+            "func": "25: int delete_file(const char *name)\n26: {\n27:   int retval;\n28: \n29:   if (!name) return -1;\n30:   if (verbose_mode > 1 && !quiet_mode) fprintf(stderr,\"deleting: %s\\n\",name);\n31:   if ((retval=unlink(name)) && !quiet_mode) \n32:     warn(\"error removing file: %s\",name);\n33: \n34:   return retval;\n35: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "unlink"
+        },
+        {
+            "id": "chmod"
+        },
+        {
+            "id": "geteuid"
+        },
+        {
+            "id": "chown"
+        },
+        {
+            "id": "rename_file",
+            "func": "81: int rename_file(const char *old_path, const char *new_path)\n82: {\n83:   if (!old_path || !new_path) return -1;\n84: #ifdef WIN32\n85:   if (file_exists(new_path)) delete_file(new_path);\n86: #endif\n87:   return rename(old_path,new_path);\n88: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "rename"
+        },
+        {
+            "id": "jpeg_destroy_decompress"
+        },
+        {
+            "id": "exit"
+        },
+        {
+            "id": "own_signal_handler",
+            "func": "213: void own_signal_handler(int a)\n214: {\n215:   if (verbose_mode > 1) \n216:     fprintf(stderr,PROGRAMNAME \": signal: %d\\n\",a);\n217:   exit(1);\n218: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "write_markers",
+            "func": "225: void write_markers(struct jpeg_decompress_struct *dinfo,\n226: \t\t   struct jpeg_compress_struct *cinfo)\n227: {\n228:   jpeg_saved_marker_ptr mrk;\n229:   int write_marker;\n230: \n231:   if (!cinfo || !dinfo) fatal(\"invalid call to write_markers()\");\n232: \n233:   mrk=dinfo->marker_list;\n234:   while (mrk) {\n235:     write_marker=0;\n236: \n237:     /* check for markers to save... */\n238: \n239:     if (save_com && mrk->marker == JPEG_COM) \n240:       write_marker++;\n241:    \n242:     if (save_iptc && mrk->marker == IPTC_JPEG_MARKER) \n243:       write_marker++;\n244:     \n245:     if (save_exif && mrk->marker == EXIF_JPEG_MARKER &&\n246: \tmrk->data_length >= EXIF_IDENT_STRING_SIZE &&\n247: \t!memcmp(mrk->data,EXIF_IDENT_STRING,EXIF_IDENT_STRING_SIZE)) \n248:       write_marker++;\n249:     \n250:     if (save_icc && mrk->marker == ICC_JPEG_MARKER &&\n251: \tmrk->data_length >= ICC_IDENT_STRING_SIZE &&\n252: \t!memcmp(mrk->data,ICC_IDENT_STRING,ICC_IDENT_STRING_SIZE)) \n253:       write_marker++;\n254:    \n255:     if (save_xmp && mrk->marker == XMP_JPEG_MARKER &&\n256: \tmrk->data_length >= XMP_IDENT_STRING_SIZE &&\n257: \t!memcmp(mrk->data,XMP_IDENT_STRING,XMP_IDENT_STRING_SIZE)) \n258:       write_marker++;\n259: \n260:     if (strip_none) write_marker++;\n261: \n262: \n263:     /* libjpeg emits some markers automatically so skip these to avoid duplicates... */\n264: \n265:     /* skip JFIF (APP0) marker */\n266:     if ( mrk->marker == JPEG_APP0 && mrk->data_length >= 14 &&\n267: \t mrk->data[0] == 0x4a &&\n268: \t mrk->data[1] == 0x46 &&\n269: \t mrk->data[2] == 0x49 &&\n270: \t mrk->data[3] == 0x46 &&\n271: \t mrk->data[4] == 0x00 ) \n272:       write_marker=0;\n273: \n274:     /* skip Adobe (APP14) marker */\n275:     if ( mrk->marker == JPEG_APP0+14 && mrk->data_length >= 12 &&\n276: \t mrk->data[0] == 0x41 &&\n277: \t mrk->data[1] == 0x64 &&\n278: \t mrk->data[2] == 0x6f &&\n279: \t mrk->data[3] == 0x62 &&\n280: \t mrk->data[4] == 0x65 ) \n281:       write_marker=0;\n282: \n283:     \n284: \n285:     if (write_marker) \n286:       jpeg_write_marker(cinfo,mrk->marker,mrk->data,mrk->data_length);\n287:     \n288:     mrk=mrk->next;\n289:   }\n290: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "memcmp"
+        },
+        {
+            "id": "jpeg_write_marker"
+        },
+        {
+            "id": "main",
+            "func": "297: int main(int argc, char **argv) \n298: {\n299:   struct jpeg_decompress_struct dinfo;\n300:   struct jpeg_compress_struct cinfo;\n301:   struct my_error_mgr jcerr,jderr;\n302:   JSAMPARRAY buf = NULL;\n303:   jvirt_barray_ptr *coef_arrays = NULL;\n304:   char marker_str[256];\n305:   char tmpfilename[MAXPATHLEN],tmpdir[MAXPATHLEN];\n306:   char newname[MAXPATHLEN], dest_path[MAXPATHLEN];\n307:   volatile int i;\n308:   int c,j, searchcount, searchdone;\n309:   int opt_index = 0;\n310:   long insize = 0, outsize = 0, lastsize = 0;\n311:   int oldquality;\n312:   double ratio;\n313:   struct stat file_stat;\n314:   jpeg_saved_marker_ptr cmarker; \n315:   unsigned char *outbuffer = NULL;\n316:   size_t outbuffersize;\n317:   char *outfname = NULL;\n318:   FILE *infile = NULL, *outfile = NULL;\n319:   int marker_in_count, marker_in_size;\n320:   int compress_err_count = 0;\n321:   int decompress_err_count = 0;\n322:   long average_count = 0;\n323:   double average_rate = 0.0, total_save = 0.0;\n324: \n325: \n326:   if (rcsid)\n327:   ; /* so compiler won't complain about \"unused\" rcsid string */\n328: \n329:   umask(077);\n330:   signal(SIGINT,own_signal_handler);\n331:   signal(SIGTERM,own_signal_handler);\n332: \n333:   /* initialize decompression object */\n334:   dinfo.err = jpeg_std_error(&jderr.pub);\n335:   jpeg_create_decompress(&dinfo);\n336:   jderr.pub.error_exit=my_error_exit;\n337:   jderr.pub.output_message=my_output_message;\n338:   jderr.jump_set = 0;\n339: \n340:   /* initialize compression object */\n341:   cinfo.err = jpeg_std_error(&jcerr.pub);\n342:   jpeg_create_compress(&cinfo);\n343:   jcerr.pub.error_exit=my_error_exit;\n344:   jcerr.pub.output_message=my_output_message;\n345:   jcerr.jump_set = 0;\n346: \n347: \n348:   if (argc<2) {\n349:     if (!quiet_mode) fprintf(stderr,PROGRAMNAME \": file arguments missing\\n\"\n350: \t\t\t     \"Try '\" PROGRAMNAME \" --help' for more information.\\n\");\n351:     exit(1);\n352:   }\n353:  \n354:   /* parse command line parameters */\n355:   while(1) {\n356:     opt_index=0;\n357:     if ((c=getopt_long(argc,argv,\"d:hm:nstqvfVpPoT:S:b\",long_options,&opt_index))\n358: \t      == -1) \n359:       break;\n360: \n361:     switch (c) {\n362:     case 'm':\n363:       {\n364:         int tmpvar;\n365: \n366:         if (sscanf(optarg,\"%d\",&tmpvar) == 1) {\n367: \t  quality=tmpvar;\n368: \t  if (quality < 0) quality=0;\n369: \t  if (quality > 100) quality=100;\n370: \t}\n371: \telse \n372: \t  fatal(\"invalid argument for -m, --max\");\n373:       }\n374:       break;\n375:     case 'd':\n376:       if (realpath(optarg,dest_path)==NULL)\n377: \tfatal(\"invalid destination directory: %s\", optarg);\n378:       if (!is_directory(dest_path))\n379: \tfatal(\"destination not a directory: %s\", dest_path);\n380:       strncat(dest_path,DIR_SEPARATOR_S,sizeof(dest_path)-strlen(dest_path)-1);\n381: \n382:       if (verbose_mode) \n383: \tfprintf(stderr,\"Destination directory: %s\\n\",dest_path);\n384:       dest=1;\n385:       break;\n386:     case 'v':\n387:       verbose_mode++;\n388:       break;\n389:     case 'h':\n390:       print_usage();\n391:       exit(0);\n392:       break;\n393:     case 'q':\n394:       quiet_mode=1;\n395:       break;\n396:     case 't':\n397:       totals_mode=1;\n398:       break;\n399:     case 'n':\n400:       noaction=1;\n401:       break;\n402:     case 'f':\n403:       force=1;\n404:       break;\n405:     case 'b':\n406:       csv=1;\n407:       quiet_mode=1;\n408:       break;\n409:     case '?':\n410:       break;\n411:     case 'V':\n412:       print_version();\n413:       exit(0);\n414:       break;\n415:     case 'o':\n416:       overwrite_mode=1;\n417:       break;\n418:     case 'p':\n419:       preserve_mode=1;\n420:       break;\n421:     case 'P':\n422:       preserve_perms=1;\n423:       break;\n424:     case 's':\n425:       save_exif=0;\n426:       save_iptc=0;\n427:       save_com=0;\n428:       save_icc=0;\n429:       save_xmp=0;\n430:       break;\n431:     case 'T':\n432:       {\n433: \tint tmpvar;\n434: \tif (sscanf(optarg,\"%d\",&tmpvar) == 1) {\n435: \t  threshold=tmpvar;\n436: \t  if (threshold < 0) threshold=0;\n437: \t  if (threshold > 100) threshold=100;\n438: \t}\n439: \telse fatal(\"invalid argument for -T, --threshold\");\n440:       }\n441:       break;\n442:     case 'S':\n443:       {\n444: \tunsigned int tmpvar;\n445: \tif (sscanf(optarg,\"%u\",&tmpvar) == 1) {\n446: \t  if (tmpvar > 0 && tmpvar < 100 && optarg[strlen(optarg)-1] == '%' ) {\n447: \t    target_size=-tmpvar;\n448: \t  } else {\n449: \t    target_size=tmpvar;\n450: \t  }\n451: \t  quality=100;\n452: \t}\n453: \telse fatal(\"invalid argument for -S, --size\");\n454:       }\n455:       break;\n456: \n457:     }\n458:   }\n459: \n460: \n461:   /* check for '-' option indicating input is from stdin... */\n462:   i=1;\n463:   while (argv[i]) {\n464:     if (argv[i][0]=='-' && argv[i][1]==0) stdin_mode=1;\n465:     i++;\n466:   }\n467: \n468:   if (stdin_mode) { stdout_mode=1; force=1; }\n469:   if (stdout_mode) { logs_to_stdout=0; }\n470: \n471:   if (all_normal && all_progressive)\n472:     fatal(\"cannot specify both --all-normal and --all-progressive\"); \n473: \n474:   if (verbose_mode) {\n475:     if (quality>=0 && target_size==0) \n476:       fprintf(stderr,\"Image quality limit set to: %d\\n\",quality);\n477:     if (threshold>=0) \n478:       fprintf(stderr,\"Compression threshold (%%) set to: %d\\n\",threshold);\n479:     if (all_normal) \n480:       fprintf(stderr,\"All output files will be non-progressive\\n\");\n481:     if (all_progressive) \n482:       fprintf(stderr,\"All output files will be progressive\\n\");\n483:     if (target_size > 0) \n484:       fprintf(stderr,\"Target size for output files set to: %u Kbytes.\\n\",\n485: \t      target_size);\n486:     if (target_size < 0) \n487:       fprintf(stderr,\"Target size for output files set to: %u%%\\n\",\n488: \t      -target_size);\n489:   }\n490: \n491: \n492:   /* loop to process the input files */\n493:   i=(optind > 0 ? optind : 1);\n494:   do {\n495:     if (stdin_mode) {\n496:       infile=stdin;\n497:       set_filemode_binary(infile);\n498:     } else {\n499:       if (i >= argc || !argv[i][0]) continue;\n500:       if (argv[i][0]=='-') continue;\n501:       if (strlen(argv[i]) >= MAXPATHLEN) {\n502: \twarn(\"skipping too long filename: %s\",argv[i]);\n503: \tcontinue;\n504:       }\n505: \n506:       if (!noaction) {\n507: \t/* generate tmp dir & new filename */\n508: \tif (dest) {\n509: \t  STRNCPY(tmpdir,dest_path,sizeof(tmpdir));\n510: \t  STRNCPY(newname,dest_path,sizeof(newname));\n511: \t  if (!splitname(argv[i],tmpfilename,sizeof(tmpfilename)))\n512: \t    fatal(\"splitname() failed for: %s\",argv[i]);\n513: \t  strncat(newname,tmpfilename,sizeof(newname)-strlen(newname)-1);\n514: \t} else {\n515: \t  if (!splitdir(argv[i],tmpdir,sizeof(tmpdir))) \n516: \t    fatal(\"splitdir() failed for: %s\",argv[i]);\n517: \t  STRNCPY(newname,argv[i],sizeof(newname));\n518: \t}\n519:       }\n520:       \n521:     retry_point:\n522:       \n523:       if (!is_file(argv[i],&file_stat)) {\n524: \tif (is_directory(argv[i])) \n525: \t  warn(\"skipping directory: %s\",argv[i]);\n526: \telse\n527: \t  warn(\"skipping special file: %s\",argv[i]); \n528: \tcontinue;\n529:       }\n530:       if ((infile=fopen(argv[i],\"rb\"))==NULL) {\n531: \twarn(\"cannot open file: %s\", argv[i]);\n532: \tcontinue;\n533:       }\n534:     }\n535: \n536:    if (setjmp(jderr.setjmp_buffer)) {\n537:      /* error handler for decompress */\n538:      jpeg_abort_decompress(&dinfo);\n539:      fclose(infile);\n540:      if (buf) FREE_LINE_BUF(buf,dinfo.output_height);\n541:      if (!quiet_mode || csv) \n542:        fprintf(LOG_FH,csv ? \",,,,,error\\n\" : \" [ERROR]\\n\");\n543:      decompress_err_count++;\n544:      jderr.jump_set=0;\n545:      continue;\n546:    } else {\n547:      jderr.jump_set=1;\n548:    }\n549: \n550:    if (!retry && (!quiet_mode || csv)) {\n551:      fprintf(LOG_FH,csv ? \"%s,\" : \"%s \",(stdin_mode?\"stdin\":argv[i])); fflush(LOG_FH); \n552:    }\n553: \n554:    /* prepare to decompress */\n555:    global_error_counter=0;\n556:    jpeg_save_markers(&dinfo, JPEG_COM, 0xffff);\n557:    for (j=0;j<=15;j++) \n558:      jpeg_save_markers(&dinfo, JPEG_APP0+j, 0xffff);\n559:    jpeg_stdio_src(&dinfo, infile);\n560:    jpeg_read_header(&dinfo, TRUE); \n561: \n562:    /* check for Exif/IPTC/ICC/XMP markers */\n563:    marker_str[0]=0;\n564:    marker_in_count=0;\n565:    marker_in_size=0;\n566:    cmarker=dinfo.marker_list;\n567: \n568:    while (cmarker) {\n569:      marker_in_count++;\n570:      marker_in_size+=cmarker->data_length;\n571: \n572:      if (cmarker->marker == EXIF_JPEG_MARKER &&\n573: \t cmarker->data_length >= EXIF_IDENT_STRING_SIZE &&\n574: \t !memcmp(cmarker->data,EXIF_IDENT_STRING,EXIF_IDENT_STRING_SIZE))\n575:        strncat(marker_str,\"Exif \",sizeof(marker_str)-strlen(marker_str)-1);\n576: \n577:      if (cmarker->marker == IPTC_JPEG_MARKER)\n578:        strncat(marker_str,\"IPTC \",sizeof(marker_str)-strlen(marker_str)-1);\n579: \n580:      if (cmarker->marker == ICC_JPEG_MARKER &&\n581: \t cmarker->data_length >= ICC_IDENT_STRING_SIZE &&\n582: \t !memcmp(cmarker->data,ICC_IDENT_STRING,ICC_IDENT_STRING_SIZE))\n583:        strncat(marker_str,\"ICC \",sizeof(marker_str)-strlen(marker_str)-1);\n584: \n585:      if (cmarker->marker == XMP_JPEG_MARKER &&\n586: \t cmarker->data_length >= XMP_IDENT_STRING_SIZE &&\n587: \t !memcmp(cmarker->data,XMP_IDENT_STRING,XMP_IDENT_STRING_SIZE)) \n588:        strncat(marker_str,\"XMP \",sizeof(marker_str)-strlen(marker_str)-1);\n589: \n590:      cmarker=cmarker->next;\n591:    }\n592: \n593: \n594:    if (verbose_mode > 1) \n595:      fprintf(LOG_FH,\"%d markers found in input file (total size %d bytes)\\n\",\n596: \t     marker_in_count,marker_in_size);\n597:    if (!retry && (!quiet_mode || csv)) {\n598:      fprintf(LOG_FH,csv ? \"%dx%d,%dbit,%c,\" : \"%dx%d %dbit %c \",(int)dinfo.image_width,\n599: \t     (int)dinfo.image_height,(int)dinfo.num_components*8,\n600: \t     (dinfo.progressive_mode?'P':'N'));\n601: \n602:      if (!csv) {\n603:        fprintf(LOG_FH,\"%s\",marker_str);\n604:        if (dinfo.saw_Adobe_marker) fprintf(LOG_FH,\"Adobe \");\n605:        if (dinfo.saw_JFIF_marker) fprintf(LOG_FH,\"JFIF \");\n606:      }\n607:      fflush(LOG_FH);\n608:    }\n609: \n610:    if ((insize=file_size(infile)) < 0)\n611:      fatal(\"failed to stat() input file\");\n612: \n613:   /* decompress the file */\n614:    if (quality>=0 && !retry) {\n615:      jpeg_start_decompress(&dinfo);\n616: \n617:      /* allocate line buffer to store the decompressed image */\n618:      buf = malloc(sizeof(JSAMPROW)*dinfo.output_height);\n619:      if (!buf) fatal(\"not enough memory\");\n620:      for (j=0;j<dinfo.output_height;j++) {\n621:        buf[j]=malloc(sizeof(JSAMPLE)*dinfo.output_width*\n622: \t\t     dinfo.out_color_components);\n623:        if (!buf[j]) fatal(\"not enough memory\");\n624:      }\n625: \n626:      while (dinfo.output_scanline < dinfo.output_height) {\n627:        jpeg_read_scanlines(&dinfo,&buf[dinfo.output_scanline],\n628: \t\t\t   dinfo.output_height-dinfo.output_scanline);\n629:      }\n630:    } else {\n631:      coef_arrays = jpeg_read_coefficients(&dinfo);\n632:    }\n633: \n634:    if (!retry && !quiet_mode) {\n635:      if (global_error_counter==0) fprintf(LOG_FH,\" [OK] \");\n636:      else fprintf(LOG_FH,\" [WARNING] \");\n637:      fflush(LOG_FH);\n638:    }\n639: \n640:      \n641: \n642:    if (dest && !noaction) {\n643:      if (file_exists(newname) && !overwrite_mode) {\n644:        warn(\"target file already exists: %s\\n\",newname);\n645:        jpeg_abort_decompress(&dinfo);\n646:        fclose(infile);\n647:        if (buf) FREE_LINE_BUF(buf,dinfo.output_height);\n648:        continue;\n649:      }\n650:    }\n651: \n652: \n653:    if (setjmp(jcerr.setjmp_buffer)) {\n654:      /* error handler for compress failures */\n655:      \n656:      jpeg_abort_compress(&cinfo);\n657:      jpeg_abort_decompress(&dinfo);\n658:      fclose(infile);\n659:      if (!quiet_mode) fprintf(LOG_FH,\" [Compress ERROR]\\n\");\n660:      if (buf) FREE_LINE_BUF(buf,dinfo.output_height);\n661:      compress_err_count++;\n662:      jcerr.jump_set=0;\n663:      continue;\n664:    } else {\n665:      jcerr.jump_set=1;\n666:    }\n667: \n668: \n669:    lastsize = 0;\n670:    searchcount = 0;\n671:    searchdone = 0;\n672:    oldquality = 200;\n673: \n674: \n675: \n676:   binary_search_loop:\n677: \n678:    /* allocate memory buffer that should be large enough to store the output JPEG... */\n679:    if (outbuffer) free(outbuffer);\n680:    outbuffersize=insize + 32768;\n681:    outbuffer=malloc(outbuffersize);\n682:    if (!outbuffer) fatal(\"not enough memory\");\n683: \n684:    /* setup custom \"destination manager\" for libjpeg to write to our buffer */\n685:    jpeg_memory_dest(&cinfo, &outbuffer, &outbuffersize, 65536);\n686: \n687:    if (quality>=0 && !retry) {\n688:      /* lossy \"optimization\" ... */\n689: \n690:      cinfo.in_color_space=dinfo.out_color_space;\n691:      cinfo.input_components=dinfo.output_components;\n692:      cinfo.image_width=dinfo.image_width;\n693:      cinfo.image_height=dinfo.image_height;\n694:      jpeg_set_defaults(&cinfo); \n695:      jpeg_set_quality(&cinfo,quality,TRUE);\n696:      if (all_normal) {\n697:        cinfo.scan_info = NULL; // Explicitly disables progressive if libjpeg had it on by default\n698:        cinfo.num_scans = 0;\n699:      } else if ( dinfo.progressive_mode || all_progressive ) {\n700:        jpeg_simple_progression(&cinfo);\n701:      }\n702:      cinfo.optimize_coding = TRUE;\n703: \n704:      j=0;\n705:      jpeg_start_compress(&cinfo,TRUE);\n706:      \n707:      /* write markers */\n708:      write_markers(&dinfo,&cinfo);\n709: \n710:      /* write image */\n711:      while (cinfo.next_scanline < cinfo.image_height) {\n712:        jpeg_write_scanlines(&cinfo,&buf[cinfo.next_scanline],\n713: \t\t\t    dinfo.output_height);\n714:      }\n715: \n716:    } else {\n717:      /* lossless \"optimization\" ... */\n718: \n719:      jpeg_copy_critical_parameters(&dinfo, &cinfo);\n720:      if (all_normal) {\n721:        cinfo.scan_info = NULL; // Explicitly disables progressive if libjpeg had it on by default\n722:        cinfo.num_scans = 0;\n723:      } else if ( dinfo.progressive_mode || all_progressive ) {\n724:        jpeg_simple_progression(&cinfo);\n725:      }\n726:      cinfo.optimize_coding = TRUE;\n727: \n728:      /* write image */\n729:      jpeg_write_coefficients(&cinfo, coef_arrays);\n730: \n731:      /* write markers */\n732:      write_markers(&dinfo,&cinfo);\n733: \n734:    }\n735: \n736:    jpeg_finish_compress(&cinfo);\n737:    outsize=outbuffersize;\n738: \n739:    if (target_size != 0 && !retry) {\n740:      /* perform (binary) search to try to reach target file size... */\n741: \n742:      long osize = outsize/1024;\n743:      long isize = insize/1024;\n744:      long tsize = target_size;\n745: \n746:      if (tsize < 0) { \n747:        tsize=((-target_size)*insize/100)/1024; \n748:        if (tsize < 1) tsize=1;\n749:      }\n750: \n751:      if (osize == tsize || searchdone || searchcount >= 8 || tsize > isize) {\n752:        if (searchdone < 42 && lastsize > 0) {\n753: \t if (labs(osize-tsize) > labs(lastsize-tsize)) {\n754: \t   if (verbose_mode) fprintf(LOG_FH,\"(revert to %d)\",oldquality);\n755: \t   searchdone=42;\n756: \t   quality=oldquality;\n757: \t   goto binary_search_loop;\n758: \t }\n759:        }\n760:        if (verbose_mode) fprintf(LOG_FH,\" \");\n761:        \n762:      } else {\n763:        int newquality;\n764:        int dif = floor((abs(oldquality-quality)/2.0)+0.5);\n765:        if (osize > tsize) {\n766: \t newquality=quality-dif;\n767: \t if (dif < 1) { newquality--; searchdone=1; }\n768: \t if (newquality < 0) { newquality=0; searchdone=2; }\n769:        } else {\n770: \t newquality=quality+dif;\n771: \t if (dif < 1) { newquality++; searchdone=3; }\n772: \t if (newquality > 100) { newquality=100; searchdone=4; }\n773:        }\n774:        oldquality=quality;\n775:        quality=newquality;\n776: \n777:        if (verbose_mode) fprintf(LOG_FH,\"(try %d)\",quality);\n778: \n779:        lastsize=osize;\n780:        searchcount++;\n781:        goto binary_search_loop;\n782:      }\n783:    } \n784: \n785:    if (buf) FREE_LINE_BUF(buf,dinfo.output_height);\n786:    jpeg_finish_decompress(&dinfo);\n787:    fclose(infile);\n788: \n789: \n790:    if (quality>=0 && outsize>=insize && !retry && !stdin_mode) {\n791:      if (verbose_mode) fprintf(LOG_FH,\"(retry w/lossless) \");\n792:      retry=1;\n793:      goto retry_point; \n794:    }\n795: \n796:    retry=0;\n797:    ratio=(insize-outsize)*100.0/insize;\n798:    if (!quiet_mode || csv)\n799:      fprintf(LOG_FH,csv ? \"%ld,%ld,%0.2f,\" : \"%ld --> %ld bytes (%0.2f%%), \",insize,outsize,ratio);\n800:    average_count++;\n801:    average_rate+=(ratio<0 ? 0.0 : ratio);\n802: \n803:    if ((outsize < insize && ratio >= threshold) || force) {\n804:         total_save+=(insize-outsize)/1024.0;\n805: \tif (!quiet_mode || csv) fprintf(LOG_FH,csv ? \"optimized\\n\" : \"optimized.\\n\");\n806:         if (noaction) continue;\n807: \n808: \tif (stdout_mode) {\n809: \t  outfname=NULL;\n810: \t  set_filemode_binary(stdout);\n811: \t  if (fwrite(outbuffer,outbuffersize,1,stdout) != 1)\n812: \t    fatal(\"%s, write failed to stdout\",(stdin_mode?\"stdin\":argv[i]));\n813: \t} else {\n814: \t  if (preserve_perms && !dest) {\n815: \t    /* make backup of the original file */\n816: \t    snprintf(tmpfilename,sizeof(tmpfilename),\"%s.jpegoptim.bak\",newname);\n817: \t    if (verbose_mode > 1 && !quiet_mode) \n818: \t      fprintf(LOG_FH,\"%s, creating backup as: %s\\n\",(stdin_mode?\"stdin\":argv[i]),tmpfilename);\n819: \t    if (file_exists(tmpfilename))\n820: \t      fatal(\"%s, backup file already exists: %s\",(stdin_mode?\"stdin\":argv[i]),tmpfilename);\n821: \t    if (copy_file(newname,tmpfilename))\n822: \t      fatal(\"%s, failed to create backup: %s\",(stdin_mode?\"stdin\":argv[i]),tmpfilename);\n823: \t    if ((outfile=fopen(newname,\"wb\"))==NULL)\n824: \t      fatal(\"%s, error opening output file: %s\",(stdin_mode?\"stdin\":argv[i]),newname);\n825: \t    outfname=newname;\n826: \t  } else {\n827: #ifdef HAVE_MKSTEMPS\n828: \t    /* rely on mkstemps() to create us temporary file safely... */  \n829: \t    snprintf(tmpfilename,sizeof(tmpfilename),\n830: \t\t     \"%sjpegoptim-%d-%d.XXXXXX.tmp\", tmpdir, (int)getuid(), (int)getpid());\n831: \t    int tmpfd = mkstemps(tmpfilename,4);\n832: \t    if (tmpfd < 0) \n833: \t      fatal(\"%s, error creating temp file %s: mkstemps() failed\",(stdin_mode?\"stdin\":argv[i]),tmpfilename);\n834: \t    if ((outfile=fdopen(tmpfd,\"wb\"))==NULL) \n835: #else\n836: \t      /* if platform is missing mkstemps(), try to create at least somewhat \"safe\" temp file... */  \n837: \t      snprintf(tmpfilename,sizeof(tmpfilename),\n838: \t\t       \"%sjpegoptim-%d-%d.%ld.tmp\", tmpdir, (int)getuid(), (int)getpid(),(long)time(NULL));\n839: \t    if ((outfile=fopen(tmpfilename,\"wb\"))==NULL) \n840: #endif\n841: \t      fatal(\"error opening temporary file: %s\",tmpfilename);\n842: \t    outfname=tmpfilename;\n843: \t  }\n844: \n845: \t  if (verbose_mode > 1 && !quiet_mode) \n846: \t    fprintf(LOG_FH,\"writing %lu bytes to file: %s\\n\",\n847: \t\t    (long unsigned int)outbuffersize, outfname);\n848: \t  if (fwrite(outbuffer,outbuffersize,1,outfile) != 1)\n849: \t    fatal(\"write failed to file: %s\", outfname);\n850: \t  fclose(outfile);\n851: \t}\n852: \n853: \tif (outfname) {\n854: \t  \n855: \t  if (preserve_mode) {\n856: \t    /* preserve file modification time */\n857: \t    struct utimbuf time_save;\n858: \t    time_save.actime=file_stat.st_atime;\n859: \t    time_save.modtime=file_stat.st_mtime;\n860: \t    if (utime(outfname,&time_save) != 0) \n861: \t      warn(\"failed to reset output file time/date\");\n862: \t  }\n863: \n864: \t  if (preserve_perms && !dest) {\n865: \t    /* original file was already replaced, remove backup... */\n866: \t    if (delete_file(tmpfilename))\n867: \t      warn(\"failed to remove backup file: %s\",tmpfilename);\n868: \t  } else {\n869: \t    /* make temp file to be the original file... */\n870: \n871: \t    /* preserve file mode */\n872: \t    if (chmod(outfname,(file_stat.st_mode & 0777)) != 0) \n873: \t      warn(\"failed to set output file mode\"); \n874: \n875: \t    /* preserve file group (and owner if run by root) */\n876: \t    if (chown(outfname,\n877: \t\t      (geteuid()==0 ? file_stat.st_uid : -1),\n878: \t\t      file_stat.st_gid) != 0)\n879: \t      warn(\"failed to reset output file group/owner\");\n880: \n881: \t    if (verbose_mode > 1 && !quiet_mode) \n882: \t      fprintf(LOG_FH,\"renaming: %s to %s\\n\",outfname,newname);\n883: \t    if (rename_file(outfname,newname)) fatal(\"cannot rename temp file\");\n884: \t  }\n885: \t}\n886:    } else {\n887:      if (!quiet_mode || csv) fprintf(LOG_FH,csv ? \"skipped\\n\" : \"skipped.\\n\");\n888:    }\n889:    \n890: \n891:   } while (++i<argc && !stdin_mode);\n892: \n893: \n894:   if (totals_mode && !quiet_mode)\n895:     fprintf(LOG_FH,\"Average \"\"compression\"\" (%ld files): %0.2f%% (%0.0fk)\\n\",\n896: \t    average_count, average_rate/average_count, total_save);\n897:   jpeg_destroy_decompress(&dinfo);\n898:   jpeg_destroy_compress(&cinfo);\n899:   free (outbuffer);\n900: \n901:   return (decompress_err_count > 0 || compress_err_count > 0 ? 1 : 0);;\n902: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "umask"
+        },
+        {
+            "id": "signal"
+        },
+        {
+            "id": "jpeg_CreateDecompress"
+        },
+        {
+            "id": "jpeg_destroy_compress"
+        },
+        {
+            "id": "jpeg_CreateCompress"
+        },
+        {
+            "id": "getopt_long"
+        },
+        {
+            "id": "__isoc99_sscanf"
+        },
+        {
+            "id": "realpath"
+        },
+        {
+            "id": "is_directory",
+            "func": "48: int is_directory(const char *pathname)\n49: {\n50:   struct stat buf;\n51: \n52:   if (!pathname) return 0;\n53:   if (stat(pathname,&buf) != 0) return 0;\n54:   if (S_ISDIR(buf.st_mode)) return 1;\n55:   return 0;\n56: }",
+            "file": "misc.c"
+        },
+        {
+            "id": "getuid"
+        },
+        {
+            "id": "my_error_exit",
+            "func": "123: METHODDEF(void) \n124: my_error_exit (j_common_ptr cinfo)\n125: {\n126:   my_error_ptr myerr = (my_error_ptr)cinfo->err;\n127: \n128:   (*cinfo->err->output_message) (cinfo);\n129:   if (myerr->jump_set) \n130:     longjmp(myerr->setjmp_buffer,1);\n131:   else\n132:     fatal(\"fatal error\");\n133: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "longjmp"
+        },
+        {
+            "id": "my_output_message",
+            "func": "135: METHODDEF(void)\n136: my_output_message (j_common_ptr cinfo)\n137: {\n138:   char buffer[JMSG_LENGTH_MAX+1];\n139: \n140:   if (verbose_mode) {\n141:     (*cinfo->err->format_message)((j_common_ptr)cinfo,buffer);\n142:     buffer[sizeof(buffer)-1]=0;\n143:     fprintf(LOG_FH,\" (%s) \",buffer);\n144:   }\n145:   global_error_counter++;\n146: }",
+            "file": "jpegoptim.c"
+        },
+        {
+            "id": "jpeg_memory_init_destination",
+            "func": "41: void jpeg_memory_init_destination (j_compress_ptr cinfo)\n42: {\n43:   jpeg_memory_destination_ptr dest = (jpeg_memory_destination_ptr) cinfo->dest;\n44: \n45:   dest->pub.next_output_byte = dest->buf;\n46:   dest->pub.free_in_buffer = dest->bufsize;\n47: }",
+            "file": "jpegdest.c"
+        },
+        {
+            "id": "jpeg_memory_empty_output_buffer",
+            "func": "50: boolean jpeg_memory_empty_output_buffer (j_compress_ptr cinfo)\n51: {\n52:   jpeg_memory_destination_ptr dest = (jpeg_memory_destination_ptr) cinfo->dest;\n53:   unsigned char *newbuf;\n54: \n55:   /* abort if incsize is 0 (no expansion of buffer allowed) */\n56:   if (dest->incsize == 0) ERREXIT1(cinfo, JERR_OUT_OF_MEMORY, 42);\n57: \n58:   /* otherwise, try expanding buffer... */\n59:   newbuf = realloc(dest->buf,dest->bufsize + dest->incsize);\n60:   if (!newbuf) ERREXIT1(cinfo, JERR_OUT_OF_MEMORY, 42);\n61: \n62:   dest->pub.next_output_byte = newbuf + dest->bufsize;\n63:   dest->pub.free_in_buffer = dest->incsize;\n64: \n65:   dest->buf = newbuf;\n66:   dest->bufsize += dest->incsize;\n67:   dest->incsize *= 2;\n68: \n69:   return TRUE;\n70: }",
+            "file": "jpegdest.c"
+        },
+        {
+            "id": "realloc"
+        },
+        {
+            "id": "jpeg_memory_term_destination",
+            "func": "74: void jpeg_memory_term_destination (j_compress_ptr cinfo)\n75: {\n76:   jpeg_memory_destination_ptr dest = (jpeg_memory_destination_ptr) cinfo->dest;\n77: \n78:   *dest->buf_ptr = dest->buf;\n79:   *dest->bufsize_ptr = dest->bufsize - dest->pub.free_in_buffer;\n80: }",
+            "file": "jpegdest.c"
+        }
+    ],
+    "links": [
+        {
+            "source": "print_version",
+            "target": "printf",
+            "key": 0
+        },
+        {
+            "source": "print_version",
+            "target": "fatal",
+            "key": 0
+        },
+        {
+            "source": "print_version",
+            "target": "jpeg_std_error",
+            "key": 0
+        },
+        {
+            "source": "print_usage",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "warn",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "warn",
+            "target": "llvm.va_start",
+            "key": 0
+        },
+        {
+            "source": "warn",
+            "target": "vfprintf",
+            "key": 0
+        },
+        {
+            "source": "warn",
+            "target": "llvm.va_end",
+            "key": 0
+        },
+        {
+            "source": "warn",
+            "target": "fflush",
+            "key": 0
+        },
+        {
+            "source": "splitdir",
+            "target": "strrchr",
+            "key": 0
+        },
+        {
+            "source": "splitdir",
+            "target": "llvm.memcpy.p0.p0.i64",
+            "key": 0
+        },
+        {
+            "source": "is_file",
+            "target": "lstat",
+            "key": 0
+        },
+        {
+            "source": "is_file",
+            "target": "llvm.memcpy.p0.p0.i64",
+            "key": 0
+        },
+        {
+            "source": "file_size",
+            "target": "fileno",
+            "key": 0
+        },
+        {
+            "source": "file_size",
+            "target": "fstat",
+            "key": 0
+        },
+        {
+            "source": "file_exists",
+            "target": "stat",
+            "key": 0
+        },
+        {
+            "source": "jpeg_memory_dest",
+            "target": "fatal",
+            "key": 0
+        },
+        {
+            "source": "splitname",
+            "target": "strrchr",
+            "key": 0
+        },
+        {
+            "source": "splitname",
+            "target": "strlen",
+            "key": 0
+        },
+        {
+            "source": "splitname",
+            "target": "llvm.memcpy.p0.p0.i64",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "fopen",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "warn",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "fclose",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "feof",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "ferror",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "fread",
+            "key": 0
+        },
+        {
+            "source": "copy_file",
+            "target": "fwrite",
+            "key": 0
+        },
+        {
+            "source": "delete_file",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "delete_file",
+            "target": "unlink",
+            "key": 0
+        },
+        {
+            "source": "delete_file",
+            "target": "warn",
+            "key": 0
+        },
+        {
+            "source": "rename_file",
+            "target": "rename",
+            "key": 0
+        },
+        {
+            "source": "fatal",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "fatal",
+            "target": "llvm.va_start",
+            "key": 0
+        },
+        {
+            "source": "fatal",
+            "target": "vfprintf",
+            "key": 0
+        },
+        {
+            "source": "fatal",
+            "target": "llvm.va_end",
+            "key": 0
+        },
+        {
+            "source": "fatal",
+            "target": "exit",
+            "key": 0
+        },
+        {
+            "source": "fatal",
+            "target": "fflush",
+            "key": 0
+        },
+        {
+            "source": "own_signal_handler",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "own_signal_handler",
+            "target": "exit",
+            "key": 0
+        },
+        {
+            "source": "write_markers",
+            "target": "fatal",
+            "key": 0
+        },
+        {
+            "source": "write_markers",
+            "target": "memcmp",
+            "key": 0
+        },
+        {
+            "source": "write_markers",
+            "target": "jpeg_write_marker",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "umask",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "signal",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "free",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_std_error",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_CreateDecompress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_destroy_compress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_CreateCompress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "exit",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "getopt_long",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "__isoc99_sscanf",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fatal",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "realpath",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_destroy_decompress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "is_directory",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "rename_file",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "strlen",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "strncat",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "warn",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "print_usage",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "chown",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "print_version",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "geteuid",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "chmod",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "delete_file",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "utime",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fclose",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fwrite",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fdopen",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "mkstemps",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "snprintf",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "getpid",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "getuid",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fopen",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "copy_file",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "file_exists",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_finish_decompress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "strncpy",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "llvm.floor.f64",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "splitname",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "llvm.abs.i32",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "llvm.abs.i64",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_finish_compress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "splitdir",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "write_markers",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_write_coefficients",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "is_file",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_simple_progression",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_copy_critical_parameters",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_write_scanlines",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_start_compress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_set_quality",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "_setjmp",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_abort_decompress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_set_defaults",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_memory_dest",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "malloc",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_abort_compress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "fflush",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_read_coefficients",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_save_markers",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_read_scanlines",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_stdio_src",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_read_header",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "memcmp",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "jpeg_start_decompress",
+            "key": 0
+        },
+        {
+            "source": "main",
+            "target": "file_size",
+            "key": 0
+        },
+        {
+            "source": "my_error_exit",
+            "target": "longjmp",
+            "key": 0
+        },
+        {
+            "source": "my_error_exit",
+            "target": "fatal",
+            "key": 0
+        },
+        {
+            "source": "my_output_message",
+            "target": "fprintf",
+            "key": 0
+        },
+        {
+            "source": "is_directory",
+            "target": "stat",
+            "key": 0
+        },
+        {
+            "source": "jpeg_memory_empty_output_buffer",
+            "target": "realloc",
+            "key": 0
+        }
+    ]
+}
