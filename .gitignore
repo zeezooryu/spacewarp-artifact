@@ -1,5 +1,7 @@
 # Reproduction output (regenerated from results/verdicts.tar.gz by reproduce.sh)
 spacewarp/output_sweep/
+spacewarp/analysis_results/
+spacewarp/ran_report.csv
 # Python
 __pycache__/
 *.py[cod]
