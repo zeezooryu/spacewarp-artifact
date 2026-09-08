@@ -52,6 +52,25 @@ python main_process_all.py --library <codebase_key> --experiment "7,6,5,2,1;3;4"
 `<codebase_key>` is any graph under `preprocessing/results/` (e.g., `cups_2.4.5`, `curl_8.18.0`).
 Experiments 1–7 correspond to the cumulative stages Baseline → Secondary Validation.
 
+## Prompts (for reviewers)
+The full LLM prompts for every pipeline stage are shipped **verbatim, embedded in the
+per-codebase agent scripts** at `spacewarp/agents/llama3_agent_<codebase>.py` (21 agents).
+All 21 are byte-identical except `llama3_agent_gm.py` (GraphicsMagick), which additionally
+lists the project's custom allocator wrapper `MagickFreeMemory` in the deallocator-keyword
+set — an allocator-API fact, not a hint about any specific bug. Within any agent, the stage
+prompts are the string literals:
+
+| Prompt variable / literal | Pipeline stage |
+|---------------------------|----------------|
+| the `Analyze use-after-free …` prompt | S1 Baseline / S2 Free Summary |
+| `_pc_template` | S3 Path Constraints |
+| `_us_template` | S4 Use-Site |
+| the comprehensive full-pipeline prompt | S5 Cross-Frame / S6 Feasibility |
+| the `final_verification` prompt | S7 Secondary Validation |
+
+For a concrete rendered example, any function directory produced by a full run contains the
+exact prompt text sent to the model (`*_prompt*.txt` / `comprehensive_analysis_prompt_full_pipeline.txt`).
+
 ## Notes
 - **binutils** is component-scoped for the ablation (the CVE-bearing readelf / libiberty-demangler
   components, 553 functions); the full graph is still ingested for propagation.
